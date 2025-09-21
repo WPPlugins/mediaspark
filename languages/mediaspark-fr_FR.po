@@ -1,4 +1,3 @@
-# French (France) translation for MediaSpark
 # Copyright (C) 2025 PluginJoy
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
@@ -6,9 +5,9 @@ msgstr ""
 "Project-Id-Version: MediaSpark 1.4.8\n"
 "Report-Msgid-Bugs-To: https://pluginjoy.com/support\n"
 "POT-Creation-Date: 2025-08-20 09:48+0200\n"
-"PO-Revision-Date: 2025-08-20 09:48+0200\n"
-"Last-Translator: Grok <support@x.ai>\n"
-"Language-Team: French <fr@li.org>\n"
+"PO-Revision-Date: 2025-09-21 13:14+0200\n"
+"Last-Translator: Grok <grok@x.ai>\n"
+"Language-Team: French\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -126,11 +125,11 @@ msgstr "MediaSpark"
 
 #: mediaspark.php:99
 msgid "MediaSpark Analytics"
-msgstr "Analytiques de MediaSpark"
+msgstr "Analyse de MediaSpark"
 
 #: mediaspark.php:100
 msgid "Media Analytics"
-msgstr "Analytiques de Médias"
+msgstr "Analyse des Médias"
 
 #: mediaspark.php:116
 msgid "General Settings"
@@ -138,15 +137,15 @@ msgstr "Paramètres Généraux"
 
 #: mediaspark.php:117
 msgid "Auto Add Tags on Upload"
-msgstr "Ajouter Automatiquement des Étiquettes au Téléchargement"
+msgstr "Ajouter automatiquement des étiquettes lors du téléchargement"
 
 #: mediaspark.php:118
 msgid "Auto Set Alt Text on Upload"
-msgstr "Définir Automatiquement le Texte Alternatif au Téléchargement"
+msgstr "Définir automatiquement le texte alt lors du téléchargement"
 
 #: mediaspark.php:119
 msgid "Enable Image Compression Preview"
-msgstr "Activer l'Aperçu de la Compression d'Images"
+msgstr "Activer la prévisualisation de la compression d'image"
 
 #: mediaspark.php:141
 msgid "Automatically add tags based on the first two words of the file title."
@@ -154,15 +153,15 @@ msgstr "Ajouter automatiquement des étiquettes basées sur les deux premiers mo
 
 #: mediaspark.php:150
 msgid "Automatically set alt text based on the first two words of the file title."
-msgstr "Définir automatiquement le texte alternatif basé sur les deux premiers mots du titre du fichier."
+msgstr "Définir automatiquement le texte alt basé sur les deux premiers mots du titre du fichier."
 
 #: mediaspark.php:159
 msgid "Enable preview of image compression (one image per session in free version)."
-msgstr "Activer l'aperçu de la compression d'images (une image par session dans la version gratuite)."
+msgstr "Activer la prévisualisation de la compression d'image (une image par session dans la version gratuite)."
 
 #: mediaspark.php:176
 msgid "Supercharge Your Media Management with MediaSpark Pro!"
-msgstr "Boostez la Gestion de vos Médias avec MediaSpark Pro !"
+msgstr "Boostez votre gestion de médias avec MediaSpark Pro !"
 
 #: mediaspark.php:178
 msgid "Unlock advanced tools:"
@@ -170,11 +169,11 @@ msgstr "Déverrouillez des outils avancés :"
 
 #: mediaspark.php:180
 msgid "Unlimited bulk editing for tags, alt text, and folders"
-msgstr "Édition en masse illimitée pour les étiquettes, le texte alternatif et les dossiers"
+msgstr "Édition en masse illimitée pour les étiquettes, le texte alt et les dossiers"
 
 #: mediaspark.php:181
 msgid "AI-powered tag and alt text generation"
-msgstr "Génération d'étiquettes et de texte alternatif alimentée par IA"
+msgstr "Génération d'étiquettes et de texte alt alimentée par IA"
 
 #: mediaspark.php:182
 msgid "Automatic watermarking"
@@ -194,7 +193,7 @@ msgstr "Chargement différé et intégration CDN"
 
 #: mediaspark.php:186
 msgid "Advanced analytics with CSV export"
-msgstr "Analytiques avancées avec exportation CSV"
+msgstr "Analyses avancées avec exportation CSV"
 
 #: mediaspark.php:187
 msgid "Custom media views and SEO optimization"
@@ -202,23 +201,23 @@ msgstr "Vues de médias personnalisées et optimisation SEO"
 
 #: mediaspark.php:189
 msgid "Upgrade to Pro!"
-msgstr "Passez à la version Pro !"
+msgstr "Passez à Pro !"
 
 #: mediaspark.php:217
 msgid "Get More with MediaSpark Pro!"
-msgstr "Obtenez Plus avec MediaSpark Pro !"
+msgstr "Obtenez plus avec MediaSpark Pro !"
 
 #: mediaspark.php:219
 msgid "Upgrade for advanced analytics and custom media views."
-msgstr "Passez à la version Pro pour des analytiques avancées et des vues de médias personnalisées."
+msgstr "Passez à Pro pour des analyses avancées et des vues de médias personnalisées."
 
 #: mediaspark.php:221
 msgid "Upgrade to Pro"
-msgstr "Passez à la version Pro"
+msgstr "Passer à Pro"
 
 #: mediaspark.php:224
 msgid "Filter images or view usage report."
-msgstr "Filtrer les images ou consulter le rapport d'utilisation."
+msgstr "Filtrer les images ou afficher le rapport d'utilisation."
 
 #: mediaspark.php:226
 msgid "View Used Images"
@@ -230,7 +229,7 @@ msgstr "Voir les Images Non Utilisées"
 
 #: mediaspark.php:230
 msgid "Refresh Counts"
-msgstr "Actualiser les Comptes"
+msgstr "Rafraîchir les Comptes"
 
 #: mediaspark.php:232
 msgid "Counts reflect images only."
@@ -249,8 +248,8 @@ msgstr[1] "Étiquette appliquée à %d images."
 #: mediaspark.php:309
 msgid "Alt text applied to %d image."
 msgid_plural "Alt text applied to %d images."
-msgstr[0] "Texte alternatif appliqué à %d image."
-msgstr[1] "Texte alternatif appliqué à %d images."
+msgstr[0] "Texte alt appliqué à %d image."
+msgstr[1] "Texte alt appliqué à %d images."
 
 #: mediaspark.php:314
 msgid "Folder applied to %d image."
@@ -260,7 +259,7 @@ msgstr[1] "Dossier appliqué à %d images."
 
 #: mediaspark.php:318
 msgid "Free version limits bulk editing to 5 items. Upgrade to Pro for unlimited editing."
-msgstr "La version gratuite limite l'édition en masse à 5 éléments. Passez à la version Pro pour une édition illimitée."
+msgstr "La version gratuite limite l'édition en masse à 5 éléments. Passez à Pro pour une édition illimitée."
 
 #: mediaspark.php:321
 msgid "No tag entered."
@@ -268,7 +267,7 @@ msgstr "Aucune étiquette saisie."
 
 #: mediaspark.php:324
 msgid "No alt text entered."
-msgstr "Aucun texte alternatif saisi."
+msgstr "Aucun texte alt saisi."
 
 #: mediaspark.php:327
 msgid "No folder name entered."
@@ -292,7 +291,7 @@ msgstr "Appliquer l'Étiquette de Médias"
 
 #: mediaspark.php:365
 msgid "Apply Alt Text"
-msgstr "Appliquer le Texte Alternatif"
+msgstr "Appliquer le Texte Alt"
 
 #: mediaspark.php:366
 msgid "Apply Media Folder"
@@ -306,7 +305,7 @@ msgstr "Saisir l'étiquette"
 #: mediaspark.php:424
 #: mediaspark.php:478
 msgid "Enter alt text"
-msgstr "Saisir le texte alternatif"
+msgstr "Saisir le texte alt"
 
 #: mediaspark.php:427
 #: mediaspark.php:481
@@ -323,4 +322,4 @@ msgstr "Images Non Utilisées :"
 
 #: mediaspark.php:581
 msgid "Counts reflect images only. Click \"Refresh Counts\" to update."
-msgstr "Les comptes reflètent uniquement les images. Cliquez sur \"Actualiser les Comptes\" pour mettre à jour."
+msgstr "Les comptes reflètent uniquement les images. Cliquez sur \"Rafraîchir les Comptes\" pour mettre à jour."

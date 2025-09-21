@@ -1,44 +1,66 @@
-.mediaspark-pro-banner {
-    background-color: #0073aa;
-    color: #fff;
+#mediaspark-main .wrap,
+.wrap {
+    background: white;
     padding: 20px;
-    margin-bottom: 20px;
-    border-radius: 5px;
-    text-align: center;
-}
-.mediaspark-pro-banner h2 {
-    margin-top: 0;
-    color: #fff;
-}
-.mediaspark-pro-banner ul {
-    list-style: disc;
-    text-align: left;
-    margin: 10px auto;
-    max-width: 600px;
-}
-.mediaspark-pro-banner a.button-primary {
-    background-color: #fff;
-    color: #0073aa;
-    border-color: #fff;
-    font-weight: bold;
-    padding: 10px 20px;
-}
-.mediaspark-pro-banner a.button-primary:hover {
-    background-color: #f0f0f0;
-    border-color: #f0f0f0;
-}
-.mediaspark-pro-banner-secondary {
-    background-color: #f1f1f1;
-    color: #333;
-    border: 1px solid #0073aa;
-}
-.mediaspark-pro-banner-secondary h2 {
-    color: #0073aa;
-}
-.mediaspark-bulk-input {
-    padding: 5px;
     border: 1px solid #ddd;
-    border-radius: 3px;
-    width: 200px;
-    margin-left: 10px;
+    border-radius: 5px;
+}
+
+.nav-tab-wrapper .nav-tab {
+    border-bottom: 3px solid transparent;
+}
+
+.nav-tab-wrapper .nav-tab-active {
+    border-bottom: 3px solid #6952f4;
+    color: #6952f4;
+}
+
+.button-pro {
+    background-color: #6952f4 !important;
+    border-color: #6952f4 !important;
+    color: white !important;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+.button-pro:hover {
+    background-color: #4b3cc0 !important;
+    border-color: #4b3cc0 !important;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.stat-box {
+    flex: 1 1 18%;
+    margin: 1%;
+    padding: 15px;
+    background: #f9f9f9;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.stat-box h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+
+.stat-box p {
+    font-size: 24px;
+    margin: 0;
+}
+
+.tab-content {
+    margin-top: 20px;
+}
+
+.mediaspark-review-notice {
+    background: white;
+    border-left: 4px solid #6952f4;
+    padding: 15px;
+    margin: 20px 0;
 }

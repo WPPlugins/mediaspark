@@ -1,4 +1,3 @@
-# Spanish (Spain) translation for MediaSpark
 # Copyright (C) 2025 PluginJoy
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
@@ -6,9 +5,9 @@ msgstr ""
 "Project-Id-Version: MediaSpark 1.4.8\n"
 "Report-Msgid-Bugs-To: https://pluginjoy.com/support\n"
 "POT-Creation-Date: 2025-08-20 09:48+0200\n"
-"PO-Revision-Date: 2025-08-20 09:48+0200\n"
-"Last-Translator: Grok <support@x.ai>\n"
-"Language-Team: Spanish <es@li.org>\n"
+"PO-Revision-Date: 2025-09-21 13:14+0200\n"
+"Last-Translator: Grok <grok@x.ai>\n"
+"Language-Team: Spanish\n"
 "Language: es_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -42,11 +41,11 @@ msgstr "Todas las Carpetas de Medios"
 
 #: mediaspark.php:51
 msgid "Parent Media Folder"
-msgstr "Carpeta de Medios Principal"
+msgstr "Carpeta de Medios Padre"
 
 #: mediaspark.php:52
 msgid "Parent Media Folder:"
-msgstr "Carpeta de Medios Principal:"
+msgstr "Carpeta de Medios Padre:"
 
 #: mediaspark.php:53
 msgid "Edit Media Folder"
@@ -62,7 +61,7 @@ msgstr "Añadir Nueva Carpeta de Medios"
 
 #: mediaspark.php:56
 msgid "New Media Folder Name"
-msgstr "Nombre de la Nueva Carpeta de Medios"
+msgstr "Nombre de Nueva Carpeta de Medios"
 
 #: mediaspark.php:57
 msgid "Media Folders"
@@ -98,7 +97,7 @@ msgstr "Añadir Nueva Etiqueta de Medios"
 
 #: mediaspark.php:78
 msgid "New Media Tag Name"
-msgstr "Nombre de la Nueva Etiqueta de Medios"
+msgstr "Nombre de Nueva Etiqueta de Medios"
 
 #: mediaspark.php:79
 msgid "Media Tags"
@@ -106,7 +105,7 @@ msgstr "Etiquetas de Medios"
 
 #: mediaspark.php:80
 msgid "Separate media tags with commas"
-msgstr "Separar etiquetas de medios con comas"
+msgstr "Separa las etiquetas de medios con comas"
 
 #: mediaspark.php:81
 msgid "Add or remove media tags"
@@ -114,11 +113,11 @@ msgstr "Añadir o eliminar etiquetas de medios"
 
 #: mediaspark.php:82
 msgid "Choose from the most used media tags"
-msgstr "Elegir entre las etiquetas de medios más usadas"
+msgstr "Elegir de las etiquetas de medios más usadas"
 
 #: mediaspark.php:92
 msgid "MediaSpark Settings"
-msgstr "Configuración de MediaSpark"
+msgstr "Ajustes de MediaSpark"
 
 #: mediaspark.php:93
 msgid "MediaSpark"
@@ -126,15 +125,15 @@ msgstr "MediaSpark"
 
 #: mediaspark.php:99
 msgid "MediaSpark Analytics"
-msgstr "Analíticas de MediaSpark"
+msgstr "Análisis de MediaSpark"
 
 #: mediaspark.php:100
 msgid "Media Analytics"
-msgstr "Analíticas de Medios"
+msgstr "Análisis de Medios"
 
 #: mediaspark.php:116
 msgid "General Settings"
-msgstr "Configuración General"
+msgstr "Ajustes Generales"
 
 #: mediaspark.php:117
 msgid "Auto Add Tags on Upload"
@@ -142,7 +141,7 @@ msgstr "Añadir Etiquetas Automáticamente al Subir"
 
 #: mediaspark.php:118
 msgid "Auto Set Alt Text on Upload"
-msgstr "Establecer Texto Alternativo Automáticamente al Subir"
+msgstr "Establecer Texto Alt Automáticamente al Subir"
 
 #: mediaspark.php:119
 msgid "Enable Image Compression Preview"
@@ -154,7 +153,7 @@ msgstr "Añadir etiquetas automáticamente basadas en las primeras dos palabras 
 
 #: mediaspark.php:150
 msgid "Automatically set alt text based on the first two words of the file title."
-msgstr "Establecer texto alternativo automáticamente basado en las primeras dos palabras del título del archivo."
+msgstr "Establecer texto alt automáticamente basado en las primeras dos palabras del título del archivo."
 
 #: mediaspark.php:159
 msgid "Enable preview of image compression (one image per session in free version)."
@@ -162,7 +161,7 @@ msgstr "Habilitar vista previa de compresión de imágenes (una imagen por sesi�
 
 #: mediaspark.php:176
 msgid "Supercharge Your Media Management with MediaSpark Pro!"
-msgstr "¡Potencia la Gestión de tus Medios con MediaSpark Pro!"
+msgstr "¡Potencia Tu Gestión de Medios con MediaSpark Pro!"
 
 #: mediaspark.php:178
 msgid "Unlock advanced tools:"
@@ -170,11 +169,11 @@ msgstr "Desbloquea herramientas avanzadas:"
 
 #: mediaspark.php:180
 msgid "Unlimited bulk editing for tags, alt text, and folders"
-msgstr "Edición masiva ilimitada para etiquetas, texto alternativo y carpetas"
+msgstr "Edición en masa ilimitada para etiquetas, texto alt y carpetas"
 
 #: mediaspark.php:181
 msgid "AI-powered tag and alt text generation"
-msgstr "Generación de etiquetas y texto alternativo impulsada por IA"
+msgstr "Generación de etiquetas y texto alt impulsada por IA"
 
 #: mediaspark.php:182
 msgid "Automatic watermarking"
@@ -194,7 +193,7 @@ msgstr "Carga diferida e integración con CDN"
 
 #: mediaspark.php:186
 msgid "Advanced analytics with CSV export"
-msgstr "Analíticas avanzadas con exportación a CSV"
+msgstr "Análisis avanzados con exportación CSV"
 
 #: mediaspark.php:187
 msgid "Custom media views and SEO optimization"
@@ -206,19 +205,19 @@ msgstr "¡Actualiza a Pro!"
 
 #: mediaspark.php:217
 msgid "Get More with MediaSpark Pro!"
-msgstr "¡Obtén Más con MediaSpark Pro!"
+msgstr "¡Obtén más con MediaSpark Pro!"
 
 #: mediaspark.php:219
 msgid "Upgrade for advanced analytics and custom media views."
-msgstr "Actualiza para analíticas avanzadas y vistas de medios personalizadas."
+msgstr "Actualiza para análisis avanzados y vistas de medios personalizadas."
 
 #: mediaspark.php:221
 msgid "Upgrade to Pro"
-msgstr "Actualiza a Pro"
+msgstr "Actualizar a Pro"
 
 #: mediaspark.php:224
 msgid "Filter images or view usage report."
-msgstr "Filtra imágenes o consulta el informe de uso."
+msgstr "Filtra imágenes o visualiza el informe de uso."
 
 #: mediaspark.php:226
 msgid "View Used Images"
@@ -249,8 +248,8 @@ msgstr[1] "Etiqueta aplicada a %d imágenes."
 #: mediaspark.php:309
 msgid "Alt text applied to %d image."
 msgid_plural "Alt text applied to %d images."
-msgstr[0] "Texto alternativo aplicado a %d imagen."
-msgstr[1] "Texto alternativo aplicado a %d imágenes."
+msgstr[0] "Texto alt aplicado a %d imagen."
+msgstr[1] "Texto alt aplicado a %d imágenes."
 
 #: mediaspark.php:314
 msgid "Folder applied to %d image."
@@ -260,7 +259,7 @@ msgstr[1] "Carpeta aplicada a %d imágenes."
 
 #: mediaspark.php:318
 msgid "Free version limits bulk editing to 5 items. Upgrade to Pro for unlimited editing."
-msgstr "La versión gratuita limita la edición masiva a 5 elementos. Actualiza a Pro para edición ilimitada."
+msgstr "La versión gratuita limita la edición en masa a 5 elementos. Actualiza a Pro para edición ilimitada."
 
 #: mediaspark.php:321
 msgid "No tag entered."
@@ -268,7 +267,7 @@ msgstr "No se ingresó ninguna etiqueta."
 
 #: mediaspark.php:324
 msgid "No alt text entered."
-msgstr "No se ingresó texto alternativo."
+msgstr "No se ingresó texto alt."
 
 #: mediaspark.php:327
 msgid "No folder name entered."
@@ -284,7 +283,7 @@ msgstr "No tienes permiso para realizar esta acción."
 
 #: mediaspark.php:345
 msgid "MediaSpark bulk actions are available in list view. Switch to list view using the icon in the top-right."
-msgstr "Las acciones masivas de MediaSpark están disponibles en la vista de lista. Cambia a la vista de lista usando el ícono en la esquina superior derecha."
+msgstr "Las acciones en masa de MediaSpark están disponibles en la vista de lista. Cambia a la vista de lista usando el icono en la parte superior derecha."
 
 #: mediaspark.php:364
 msgid "Apply Media Tag"
@@ -292,7 +291,7 @@ msgstr "Aplicar Etiqueta de Medios"
 
 #: mediaspark.php:365
 msgid "Apply Alt Text"
-msgstr "Aplicar Texto Alternativo"
+msgstr "Aplicar Texto Alt"
 
 #: mediaspark.php:366
 msgid "Apply Media Folder"
@@ -306,7 +305,7 @@ msgstr "Ingresar etiqueta"
 #: mediaspark.php:424
 #: mediaspark.php:478
 msgid "Enter alt text"
-msgstr "Ingresar texto alternativo"
+msgstr "Ingresar texto alt"
 
 #: mediaspark.php:427
 #: mediaspark.php:481

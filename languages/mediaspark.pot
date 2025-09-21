@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MediaSpark 1.4.8\n"
+"Project-Id-Version: MediaSpark 1.5.4\n"
 "Report-Msgid-Bugs-To: https://pluginjoy.com/support\n"
-"POT-Creation-Date: 2025-08-20 09:48+0200\n"
+"POT-Creation-Date: 2025-09-21 13:20+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,311 +15,290 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Grok\n"
 
-#: mediaspark.php:29
+#: mediaspark.php:53
 msgid "MediaSpark requires PHP 7.4 or higher."
 msgstr ""
 
-#: mediaspark.php:34
+#: mediaspark.php:59
 msgid "MediaSpark requires WordPress 6.0 or higher."
 msgstr ""
 
-#: mediaspark.php:47
-msgid "Media Folders"
-msgstr ""
-
-#: mediaspark.php:48
-msgid "Media Folder"
-msgstr ""
-
-#: mediaspark.php:49
-msgid "Search Media Folders"
-msgstr ""
-
-#: mediaspark.php:50
-msgid "All Media Folders"
-msgstr ""
-
-#: mediaspark.php:51
-msgid "Parent Media Folder"
-msgstr ""
-
-#: mediaspark.php:52
-msgid "Parent Media Folder:"
-msgstr ""
-
-#: mediaspark.php:53
-msgid "Edit Media Folder"
-msgstr ""
-
-#: mediaspark.php:54
-msgid "Update Media Folder"
-msgstr ""
-
-#: mediaspark.php:55
-msgid "Add New Media Folder"
-msgstr ""
-
-#: mediaspark.php:56
-msgid "New Media Folder Name"
-msgstr ""
-
-#: mediaspark.php:57
-msgid "Media Folders"
-msgstr ""
-
-#: mediaspark.php:71
-msgid "Media Tags"
-msgstr ""
-
-#: mediaspark.php:72
-msgid "Media Tag"
-msgstr ""
-
-#: mediaspark.php:73
-msgid "Search Media Tags"
-msgstr ""
-
-#: mediaspark.php:74
-msgid "All Media Tags"
-msgstr ""
-
 #: mediaspark.php:75
-msgid "Edit Media Tag"
+msgid "Media Folders"
 msgstr ""
 
 #: mediaspark.php:76
-msgid "Update Media Tag"
+msgid "Media Folder"
 msgstr ""
 
 #: mediaspark.php:77
-msgid "Add New Media Tag"
+msgid "Search Media Folders"
 msgstr ""
 
 #: mediaspark.php:78
-msgid "New Media Tag Name"
+msgid "All Media Folders"
 msgstr ""
 
 #: mediaspark.php:79
-msgid "Media Tags"
+msgid "Parent Media Folder"
 msgstr ""
 
 #: mediaspark.php:80
-msgid "Separate media tags with commas"
+msgid "Parent Media Folder:"
 msgstr ""
 
 #: mediaspark.php:81
-msgid "Add or remove media tags"
+msgid "Edit Media Folder"
 msgstr ""
 
 #: mediaspark.php:82
-msgid "Choose from the most used media tags"
+msgid "Update Media Folder"
 msgstr ""
 
-#: mediaspark.php:92
-msgid "MediaSpark Settings"
+#: mediaspark.php:83
+msgid "Add New Media Folder"
 msgstr ""
 
-#: mediaspark.php:93
-msgid "MediaSpark"
+#: mediaspark.php:84
+msgid "New Media Folder Name"
+msgstr ""
+
+#: mediaspark.php:85
+msgid "Media Folders"
 msgstr ""
 
 #: mediaspark.php:99
-msgid "MediaSpark Analytics"
+msgid "Media Tags"
 msgstr ""
 
 #: mediaspark.php:100
-msgid "Media Analytics"
+msgid "Media Tag"
 msgstr ""
 
-#: mediaspark.php:116
-msgid "General Settings"
+#: mediaspark.php:101
+msgid "Search Media Tags"
 msgstr ""
 
-#: mediaspark.php:117
-msgid "Auto Add Tags on Upload"
+#: mediaspark.php:102
+msgid "All Media Tags"
 msgstr ""
 
-#: mediaspark.php:118
-msgid "Auto Set Alt Text on Upload"
+#: mediaspark.php:103
+msgid "Edit Media Tag"
 msgstr ""
 
-#: mediaspark.php:119
-msgid "Enable Image Compression Preview"
+#: mediaspark.php:104
+msgid "Update Media Tag"
 msgstr ""
 
-#: mediaspark.php:141
-msgid "Automatically add tags based on the first two words of the file title."
+#: mediaspark.php:105
+msgid "Add New Media Tag"
 msgstr ""
 
-#: mediaspark.php:150
-msgid "Automatically set alt text based on the first two words of the file title."
+#: mediaspark.php:106
+msgid "New Media Tag Name"
 msgstr ""
 
-#: mediaspark.php:159
-msgid "Enable preview of image compression (one image per session in free version)."
+#: mediaspark.php:107
+msgid "Media Tags"
 msgstr ""
 
-#: mediaspark.php:176
-msgid "Supercharge Your Media Management with MediaSpark Pro!"
+#: mediaspark.php:108
+msgid "Separate media tags with commas"
 msgstr ""
 
-#: mediaspark.php:178
-msgid "Unlock advanced tools:"
+#: mediaspark.php:109
+msgid "Add or remove media tags"
+msgstr ""
+
+#: mediaspark.php:110
+msgid "Choose from the most used media tags"
+msgstr ""
+
+#: mediaspark.php:154
+msgid "MediaSpark Dashboard"
+msgstr ""
+
+#: mediaspark.php:155
+msgid "MediaSpark"
+msgstr ""
+
+#: mediaspark.php:156
+msgid "Bulk Assign"
 msgstr ""
 
 #: mediaspark.php:180
-msgid "Unlimited bulk editing for tags, alt text, and folders"
+msgid "General Settings"
 msgstr ""
 
 #: mediaspark.php:181
-msgid "AI-powered tag and alt text generation"
+msgid "Auto Add Tags on Upload"
 msgstr ""
 
 #: mediaspark.php:182
-msgid "Automatic watermarking"
+msgid "Auto Add Alt Text on Upload"
 msgstr ""
 
-#: mediaspark.php:183
-msgid "Bulk image compression and resizing"
+#: mediaspark.php:190
+msgid "Enable auto tags from first two words of file title."
 msgstr ""
 
-#: mediaspark.php:184
-msgid "WooCommerce auto-tagging"
+#: mediaspark.php:196
+msgid "Enable auto alt text from first two words of file title."
 msgstr ""
 
-#: mediaspark.php:185
-msgid "Lazy loading and CDN integration"
-msgstr ""
-
-#: mediaspark.php:186
-msgid "Advanced analytics with CSV export"
-msgstr ""
-
-#: mediaspark.php:187
-msgid "Custom media views and SEO optimization"
-msgstr ""
-
-#: mediaspark.php:189
-msgid "Upgrade to Pro!"
-msgstr ""
-
-#: mediaspark.php:217
-msgid "Get More with MediaSpark Pro!"
-msgstr ""
-
-#: mediaspark.php:219
-msgid "Upgrade for advanced analytics and custom media views."
-msgstr ""
-
-#: mediaspark.php:221
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: mediaspark.php:224
-msgid "Filter images or view usage report."
-msgstr ""
-
-#: mediaspark.php:226
-msgid "View Used Images"
+#: mediaspark.php:216
+msgid "Media Analytics"
 msgstr ""
 
 #: mediaspark.php:228
-msgid "View Unused Images"
-msgstr ""
-
-#: mediaspark.php:230
-msgid "Refresh Counts"
+msgid "Total Media"
 msgstr ""
 
 #: mediaspark.php:232
-msgid "Counts reflect images only."
+msgid "Used Media"
 msgstr ""
 
-#: mediaspark.php:234
-msgid "Media Usage Report"
+#: mediaspark.php:236
+msgid "Unused Media"
 msgstr ""
 
-#: mediaspark.php:304
-msgid "Tag applied to %d image."
-msgid_plural "Tag applied to %d images."
-msgstr[0] ""
-msgstr[1] ""
+#: mediaspark.php:240
+msgid "Folders"
+msgstr ""
+
+#: mediaspark.php:244
+msgid "Tags"
+msgstr ""
+
+#: mediaspark.php:249
+msgid "Upgrade to Pro for Advanced Analytics"
+msgstr ""
+
+#: mediaspark.php:260
+msgid "Free vs Pro Comparison"
+msgstr ""
+
+#: mediaspark.php:266
+msgid "Feature"
+msgstr ""
+
+#: mediaspark.php:267
+msgid "Free"
+msgstr ""
+
+#: mediaspark.php:268
+msgid "Pro"
+msgstr ""
+
+#: mediaspark.php:271
+msgid "Media Folders & Tags"
+msgstr ""
+
+#: mediaspark.php:272
+msgid "(Advanced Hierarchy)"
+msgstr ""
+
+#: mediaspark.php:275
+msgid "Auto Alt/Tags on Upload"
+msgstr ""
+
+#: mediaspark.php:278
+msgid "Bulk Editing (Folders, Tags, Alt)"
+msgstr ""
+
+#: mediaspark.php:279
+msgid "(Basic)"
+msgstr ""
+
+#: mediaspark.php:279
+msgid "(Advanced, including WooCommerce Matching)"
+msgstr ""
+
+#: mediaspark.php:282
+msgid "Analytics Dashboard"
+msgstr ""
+
+#: mediaspark.php:283
+msgid "(Basic)"
+msgstr ""
+
+#: mediaspark.php:283
+msgid "(Advanced Detection & Charts)"
+msgstr ""
+
+#: mediaspark.php:286
+msgid "Image Compression"
+msgstr ""
+
+#: mediaspark.php:289
+msgid "Watermarking"
+msgstr ""
+
+#: mediaspark.php:292
+msgid "Lazy Loading"
+msgstr ""
+
+#: mediaspark.php:297
+msgid "Upgrade to Pro"
+msgstr ""
 
 #: mediaspark.php:309
-msgid "Alt text applied to %d image."
-msgid_plural "Alt text applied to %d images."
-msgstr[0] ""
-msgstr[1] ""
-
-#: mediaspark.php:314
-msgid "Folder applied to %d image."
-msgid_plural "Folder applied to %d images."
-msgstr[0] ""
-msgstr[1] ""
-
-#: mediaspark.php:318
-msgid "Free version limits bulk editing to 5 items. Upgrade to Pro for unlimited editing."
+msgid "Assign to Folder"
 msgstr ""
 
-#: mediaspark.php:321
-msgid "No tag entered."
+#: mediaspark.php:310
+msgid "Assign Tags"
 msgstr ""
 
-#: mediaspark.php:324
-msgid "No alt text entered."
+#: mediaspark.php:311
+msgid "Set Alt Text from Title"
 msgstr ""
 
-#: mediaspark.php:327
-msgid "No folder name entered."
+#: mediaspark.php:312
+msgid "Set Custom Alt Text"
 msgstr ""
 
-#: mediaspark.php:330
-msgid "Failed to create folder."
+#: mediaspark.php:341
+msgid "%s items updated."
 msgstr ""
 
-#: mediaspark.php:333
-msgid "You do not have permission to perform this action."
+#: mediaspark.php:363
+msgid "Please select media items from the library and choose a bulk action."
 msgstr ""
 
-#: mediaspark.php:345
-msgid "MediaSpark bulk actions are available in list view. Switch to list view using the icon in the top-right."
+#: mediaspark.php:372
+msgid "Invalid Type"
 msgstr ""
 
-#: mediaspark.php:364
-msgid "Apply Media Tag"
+#: mediaspark.php:373
+msgid "Invalid bulk action type."
 msgstr ""
 
-#: mediaspark.php:365
-msgid "Apply Alt Text"
+#: mediaspark.php:382
+msgid "Bulk %s"
 msgstr ""
 
-#: mediaspark.php:366
-msgid "Apply Media Folder"
+#: mediaspark.php:386
+msgid "Enter Alt Text:"
 msgstr ""
 
-#: mediaspark.php:421
-#: mediaspark.php:475
-msgid "Enter tag"
+#: mediaspark.php:390
+msgid "Select %s:"
 msgstr ""
 
-#: mediaspark.php:424
-#: mediaspark.php:478
-msgid "Enter alt text"
+#: mediaspark.php:391
+msgid "-- Select --"
 msgstr ""
 
-#: mediaspark.php:427
-#: mediaspark.php:481
-msgid "Enter folder name"
+#: mediaspark.php:396
+msgid "Or Create New %s:"
 msgstr ""
 
-#: mediaspark.php:578
-msgid "Used Images:"
+#: mediaspark.php:406
+msgid "Apply"
 msgstr ""
 
-#: mediaspark.php:578
-msgid "Unused Images:"
-msgstr ""
-
-#: mediaspark.php:581
-msgid "Counts reflect images only. Click \"Refresh Counts\" to update."
+#: mediaspark.php:414
+msgid "No changes applied. Please select a term or enter a new one."
 msgstr ""

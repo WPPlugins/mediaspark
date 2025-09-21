@@ -3,7 +3,7 @@
  * Plugin Name: MediaSpark
  * Plugin URI: https://pluginjoy.com/mediaspark
  * Description: Organize your WordPress media with folders, tags, and alt texts. Features enhanced bulk editing, analytics dashboard, free vs pro comparison, auto alt/tags on upload, and premium UI. Upgrade to Pro at pluginjoy.com for advanced features like watermarking, compression, lazy loading, and more.
- * Version: 1.6.1
+ * Version: 1.6.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: PluginJoy
@@ -24,7 +24,7 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 // Define plugin constants.
-define( 'MEDIASPARK_VERSION', '1.6.1' );
+define( 'MEDIASPARK_VERSION', '1.6.2' );
 define( 'MEDIASPARK_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MEDIASPARK_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 

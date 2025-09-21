@@ -1,9 +1,9 @@
-=== MediaSpark - Best Free WordPress Media Library Organizer ===
+=== MediaSpark - Media Library Organizer ===
 Contributors: aacers
 Tags: media folders, media tags, auto alt text, media analytics, bulk media editor
 Requires at least: 6.0
 Tested up to: 6.8.2
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -86,6 +86,10 @@ Bulk Editing in List Mode: Apply tags, alt text, or folders to up to 50 items (s
 Folder/Tag Search & CSV Export: Filter media by folder/tag and export unused items as CSV.
 
 == Changelog ==
+= 1.6.1 =
+
+Fixed title of MediaSpark.
+
 = 1.6.1 =
 
 Fixed bulk editing in list mode: Input fields for tags, alt text, folders now appear correctly after selecting actions.

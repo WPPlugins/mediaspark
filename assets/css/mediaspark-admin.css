@@ -4,6 +4,12 @@
     padding: 20px;
     border: 1px solid #ddd;
     border-radius: 5px;
+    position: relative; /* Ensure positioning context for absolute logo */
+}
+
+#mediaspark-main h1 {
+    color: #6952f4;
+    margin-top: 0; /* Adjust if needed for logo overlap */
 }
 
 .nav-tab-wrapper .nav-tab {

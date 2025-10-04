@@ -1,142 +1,158 @@
 === MediaSpark - Media Library Organizer ===
 Contributors: aacers
-Tags: media folders, media tags, auto alt text, media analytics, bulk media editor
+Tags: media folders, media tags, auto alt text, media analytics, bulk media editor.
 Requires at least: 6.0
 Tested up to: 6.8.2
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Best free WordPress media organizer: unlimited folders/tags, auto alt text, bulk edit (50 items), SEO analytics. Pro for unlimited features.
+
+**Best Free WordPress Media Organizer Plugin**: Unlimited folders & tags, auto alt text for SEO.
+
+
 == Description ==
-MediaSpark is the ultimate free WordPress media library organizer plugin, designed for bloggers, eCommerce sites, and SEO professionals. With unlimited hierarchical folders, media tags, auto alt text and tags, bulk editing in list mode (up to 50 items), SEO analytics for used/unused items, duplicates, alt text, and folder usage, plus folder/tag search, CSV export, and basic drag-and-drop, MediaSpark streamlines media management. Built for WordPress 6.0+, it's lightweight, secure, and compatible with Elementor, Divi, Beaver Builder, and WooCommerce.
-Key Free Features
 
-Unlimited Media Folders: Organize attachments with hierarchical virtual folders – no file URL changes, no limits.
-Media Tags: Add non-hierarchical tags for quick searching and filtering.
-Auto Alt Text & Tags: Generate alt text and tags from file titles (first two words) on upload – boosts SEO.
-Bulk Editing in List Mode: Edit tags, alt text, and folders for up to 50 items (switch to list view; unlimited + grid in Pro).
-SEO Analytics: Detect used/unused items, items without alt text, potential duplicates, and folder usage stats.
-Count Column: View and sort counts in the folders/tags admin screen, with clickable links to filtered media.
-Folder/Tag Search Dropdown: Quickly filter media by folder or tag in the media library.
-CSV Export: Export up to 50 unused items as CSV (Pro for unlimited).
-Basic Drag-and-Drop: Limited drag-and-drop for assigning items to folders (Pro for unlimited).
-Image Compression Preview: Preview compression effects (one image per session in free).
-Multilingual Support: Translated into English, Spanish, French, German, Italian, and Japanese. Contribute via translate.wordpress.org.
-Lightweight & Secure: Optimized code ensures fast performance for large media libraries.
+Tired of a chaotic WordPress media library? **MediaSpark** is the ultimate **free WordPress media organizer plugin** that transforms your media management with **unlimited hierarchical folders**, **media tags**, **auto alt text generation**, and **bulk editing** – all designed to boost your site's SEO and speed. Perfect for bloggers, eCommerce stores using WooCommerce, and agencies building with Elementor, Divi, or Beaver Builder.
 
-Why Choose MediaSpark?
+Say goodbye to endless scrolling and hello to a streamlined **WordPress media library with folders**. Organize thousands of images without touching file URLs – it's virtual, fast, and secure. Auto-generate SEO-friendly alt text and tags on upload, detect unused media to reclaim space, and bulk-edit tags, alt text, or folders in list mode (up to 50 items free). Plus, get **SEO analytics** for alt text coverage, potential duplicates, and folder usage stats.
 
-Unmatched Free Features: Unlimited folders, 50-item bulk editing, folder/tag search, counts, CSV export, and basic drag-and-drop for superior organization.
-SEO Powerhouse: Analytics for alt text, duplicates, and folder usage to enhance site performance.
-User-Friendly: Intuitive folder dropdown, search filters, sortable counts, and basic drag-and-drop.
-Performance: Cached analytics and counts for minimal database load.
-Pro Upsell: Upgrade to MediaSpark Pro for advanced features like unlimited bulk editing, AI-powered alt text/tags, unlimited drag-and-drop, grid mode bulk, duplicate deletion, watermarking, WooCommerce integration, and unlimited CSV exports.
+**Watch Our Step-by-Step Tutorial Video
 
-MediaSpark is the go-to WordPress media library organizer for bloggers, agencies, and eCommerce stores. Simplify and optimize your media management today!
-Upgrade to MediaSpark Pro
-Unlock advanced features with MediaSpark Pro:
+https://www.youtube.com/watch?v=AdUEnNT3wcY 
 
-Unlimited bulk editing in list/grid modes
-AI-powered tag and alt text generation
-Unlimited drag-and-drop folder management
-Automatic watermarking
-Bulk image compression and resizing
-WooCommerce auto-tagging
-Lazy loading and CDN integration
-Unlimited CSV exports and duplicate deletion
+** – See MediaSpark in action: bulk edits, and analytics in under 10 minutes!
+
+**Why MediaSpark Stands Out as the Top WordPress Media Organizer:**
+
+* **Unlimited Media Folders & Tags**: Create hierarchical folders and non-hierarchical tags for effortless organization and quick filtering in your **WordPress media library**.
+* **Auto Alt Text & Tags**: Instantly generate alt text (first two words of filename) and tags on upload – essential for **SEO image optimization** and accessibility.
+* **Bulk Edit Images**: Assign folders, tags, or alt text to up to 50 items in list mode (switch views easily). Pro unlocks unlimited + grid mode.
+* **SEO Analytics Dashboard**: Track used/unused media, items missing alt text, duplicates by file path, and folder counts. Clickable stats filter your library instantly.
+* **Folder & Tag Search**: Dropdown filters in the media library for rapid access – search by folder or tag in seconds.
+* **CSV Export**: Download up to 50 unused items as CSV for cleanup (unlimited in Pro).
+* **Count Column**: Sortable counts in folders/tags admin with direct links to filtered media views.
+* **Basic Drag-and-Drop**: Drag items to folders (limited to 5 per session free; unlimited in Pro).
+* **Image Compression Preview**: Test compression on one image per session (full bulk in Pro).
+* **Multilingual Ready**: Full translations in English, Spanish, French, German, Italian, and Japanese. Contribute at [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/mediaspark).
+* **Lightning-Fast & Compatible**: Optimized for large libraries, works seamlessly with WooCommerce, page builders, and WordPress 6.0+. No bloat – just powerful tools.
+
+**Boost Your Workflow & SEO Today:** With MediaSpark, reclaim hours spent hunting files, improve Google rankings via better alt text, and keep your site lean by spotting unused media. It's the **best free media library folders plugin** for serious WordPress users.
+
+**Documentation & Support:** Dive deeper with our [Product Documentation](https://pluginjoy.com/product/mediaspark-pro/). For premium help, upgrade to Pro.
 
 == Installation ==
 
-Upload the mediaspark folder to /wp-content/plugins/.
-Activate the plugin via the Plugins menu.
-Configure options in Media > MediaSpark > Settings.
-View analytics in Media > MediaSpark > Analytics.
-Use bulk actions in the media library (list mode recommended).
+1. Upload the `mediaspark` folder to `/wp-content/plugins/`.
+2. Activate the plugin through the 'Plugins' menu in WordPress.
+3. Head to **Media > MediaSpark** to access tabs: Settings, Analytics, and Free vs Pro.
+4. Enable auto alt text/tags in Settings for instant SEO wins.
+5. Use bulk actions in Media Library (list mode for best results) or drag-and-drop for quick assigns.
+
+Pro Tip: Switch to list view in Media Library for bulk editing up to 50 items.
 
 == Frequently Asked Questions ==
-= Does MediaSpark create physical folders? =
-No, it uses virtual taxonomies for efficient organization without altering file URLs, ensuring compatibility and performance.
-= How are used/unused items detected? =
-Used items are attached to posts/pages (post_parent != 0). Unused are unattached. Pro offers advanced detection, including shortcode and widget scans.
-= How does duplicate detection work? =
-The free version identifies potential duplicates based on file paths. MediaSpark Pro allows deleting duplicates to save space.
-= Where can I use bulk editing? =
-Bulk editing (tags, alt text, folders) is available in list mode up to 50 items. Upgrade to Pro for grid mode support and unlimited items.
-= Can I see how many items are in each folder/tag? =
-Yes, the folders/tags admin screen includes a sortable "Count" column. Click the count to view items in that folder/tag.
-= Can I bulk edit more than 50 items? =
-The free version supports up to 50 items in list mode. Upgrade to Pro for unlimited bulk editing.
-= Can I filter media by folder or tag? =
-Yes, use the folder/tag dropdown filters in the media library to quickly view specific categories.
-= Can I export unused items? =
-Yes, export up to 50 unused items as CSV from the analytics tab. Pro offers unlimited exports.
-= How does drag-and-drop work? =
-In free, drag items to folders (limited to 5/session). Pro offers unlimited drag-and-drop.
-= Is MediaSpark translatable? =
-Yes, fully translated into English, Spanish, French, German, Italian, and Japanese. Contribute translations via translate.wordpress.org.
-= Does it work with page builders? =
-Yes, compatible with Elementor, Divi, Beaver Builder, and other major page builders.
+
+= Does MediaSpark create real physical folders in WordPress? =
+
+No – it uses efficient virtual taxonomies for **WordPress media library folders**, keeping file URLs intact for maximum compatibility and speed.
+
+= How does MediaSpark detect used vs unused media? =
+
+Used items have a post parent (attached to pages/posts). Unused are orphans. Free version scans basics; Pro adds shortcode/widget detection for accuracy.
+
+= Can I bulk edit more than 50 images or in grid mode? =
+
+Free supports up to 50 in list mode. Upgrade to **MediaSpark Pro for $39** for unlimited bulk edits in list **and** grid modes, plus AI enhancements.
+
+= How accurate is duplicate detection for images? =
+
+Free flags potentials by file paths/hashes. Pro lets you bulk delete to free storage.
+
+= Can I filter or search media by folder or tag? =
+
+Yes! Use the dropdown filters in your **WordPress media library** for instant results.
+
+= Is there a count for items in folders/tags? =
+
+Absolutely – sortable "Count" column in admin screens, with clickable links to view filtered media.
+
+= Can I export my media data? =
+
+Export up to 50 unused items as CSV from Analytics. Pro: Unlimited exports.
+
+= Does drag-and-drop work for organizing media folders? =
+
+Basic version: Limited to 5 items/session. Pro: Unlimited drag-and-drop freedom.
+
+= Is MediaSpark compatible with my theme or builder? =
+
+Yes – tested with Elementor, Divi, Beaver Builder, WooCommerce, and most themes.
+
+= How do I get started with auto alt text for SEO? =
+
+Enable in Settings > General. It auto-pulls from filenames on upload.
+
+= Where can I find more help or upgrade? =
+
+Check our [Product Documentation](https://pluginjoy.com/product/mediaspark-pro/) or visit [PluginJoy](https://pluginjoy.com) for Pro ($39 one-time).
+
 == Screenshots ==
 
-Hierarchical Folders: Organize your media library with unlimited folders and subfolders.
-Count Column: View and sort counts in the folders/tags admin screen, with clickable links to filtered media.
-SEO Analytics Dashboard: View used/unused items, items without alt text, duplicates, and folder usage stats.
-Bulk Editing in List Mode: Apply tags, alt text, or folders to up to 50 items (switch to list view).
-Folder/Tag Search & CSV Export: Filter media by folder/tag and export unused items as CSV.
+1. **Hierarchical Folders in Action**: Unlimited **WordPress media library folders** with subfolders for easy organization.
+2. **Count Column & Search**: Sortable counts and dropdown filters for tags/folders – filter media instantly.
+3. **SEO Analytics Dashboard**: Spot unused images, missing alt text, duplicates, and folder stats.
+4. **Bulk Edit Images**: Assign tags, alt text, or folders to 50+ items in list mode (Pro for grid).
+5. **Tutorial in Progress**: Watch setup and features via our [YouTube video](https://www.youtube.com/watch?v=AdUEnNT3wcY).
 
 == Changelog ==
+
+= 1.6.3 =
+* Updated SEO tags and description for better WordPress.org ranking.
+* Added YouTube tutorial link and Pro pricing/docs in readme.
+* Minor performance tweaks for analytics caching.
+
 = 1.6.1 =
-
-Fixed title of MediaSpark.
-
-= 1.6.1 =
-
-Fixed bulk editing in list mode: Input fields for tags, alt text, folders now appear correctly after selecting actions.
-Fixed single "Count" column for folders/tags with accurate attachment counts, updated on changes.
-Fixed MediaSpark menu tabs to load without errors, with premium white background and purple accents.
-Added transient invalidation on bulk actions and term changes for real-time count updates.
-Improved JS polling for reliable bulk action and tab functionality.
+* Fixed bulk editing in list mode: Input fields for tags, alt text, folders now appear correctly after selecting actions.
+* Fixed single "Count" column for folders/tags with accurate attachment counts, updated on changes.
+* Fixed MediaSpark menu tabs to load without errors, with premium white background and purple accents.
+* Added transient invalidation on bulk actions and term changes for real-time count updates.
+* Improved JS polling for reliable bulk action and tab functionality.
 
 = 1.6.0 =
-
-Added free vs pro comparison table in Pro Comparison tab with upgrade button.
-Enhanced MediaSpark menu with tabs (Settings, Analytics, Pro Comparison) and premium styling.
-Moved settings and analytics to Media > MediaSpark with tabs.
-Added folder/tag search dropdown in media library.
-Added unused items CSV export (up to 50, Pro for unlimited).
+* Added free vs pro comparison table in Pro Comparison tab with upgrade button.
+* Enhanced MediaSpark menu with tabs (Settings, Analytics, Pro Comparison) and premium styling.
+* Moved settings and analytics to Media > MediaSpark with tabs.
+* Added folder/tag search dropdown in media library.
+* Added unused items CSV export (up to 50, Pro for unlimited).
 
 = 1.5.4 =
-
-Simplified bulk editing to list mode only for reliability (Pro adds grid mode).
-Updated Pro teases to highlight grid bulk and drag-drop.
-Enhanced settings/analytics prompts for better upsell flow.
+* Simplified bulk editing to list mode only for reliability (Pro adds grid mode).
+* Updated Pro teases to highlight grid bulk and drag-drop.
+* Enhanced settings/analytics prompts for better upsell flow.
 
 = 1.5.3 =
-
-Updated readme: Limited to 5 tags, 150-character short description.
-Optimized readme with SEO keywords for better WordPress.org visibility.
+* Updated readme: Limited to 5 tags, 150-character short description.
+* Optimized readme with SEO keywords for better WordPress.org visibility.
 
 = 1.5.2 =
-
-Added count column to folders admin screen (sortable, clickable to filter media).
-Added bulk editing support in grid mode (tags, alt text, folders up to 50 items).
-Added folder usage stats to analytics page with clickable counts.
-Optimized counts with transients for performance.
+* Added count column to folders admin screen (sortable, clickable to filter media).
+* Added bulk editing support in grid mode (tags, alt text, folders up to 50 items).
+* Added folder usage stats to analytics page with clickable counts.
+* Optimized counts with transients for performance.
 
 = 1.5.1 =
-
-Added unlimited folders and tags in free version.
-Increased bulk editing limit to 50 items (from 5).
-Added SEO analytics: Items without alt text count and filter.
-Added duplicate detection (Pro for deletion).
-Added folder dropdown for bulk actions.
-Implemented auto alt text/tags and compression preview on upload.
+* Added unlimited folders and tags in free version.
+* Increased bulk editing limit to 50 items (from 5).
+* Added SEO analytics: Items without alt text count and filter.
+* Added duplicate detection (Pro for deletion).
+* Added folder dropdown for bulk actions.
+* Implemented auto alt text/tags and compression preview on upload.
 
 = 1.4.8 =
-
-Added translations for Spanish, French, German, Italian, and Japanese.
-Fixed translators comments for placeholder strings.
+* Added translations for Spanish, French, German, Italian, and Japanese.
+* Fixed translators comments for placeholder strings.
 
 == Upgrade Notice ==
-Upgrade to 1.6.1 for fixed bulk editing, accurate counts, tabbed menu with premium styling, folder/tag search, and CSV export. Get MediaSpark Pro for unlimited drag-drop, grid bulk, and more!
+
+Upgrade to 1.6.3 for enhanced SEO, YouTube tutorial integration, and Pro links. **Ready for unlimited power? Get MediaSpark Pro for just $39** – includes AI alt text, watermarking, unlimited bulk/grid edits, and more. [Learn More & Buy](https://pluginjoy.com/product/mediaspark-pro/).

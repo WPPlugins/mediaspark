@@ -3,7 +3,7 @@
  * Plugin Name: MediaSpark
  * Plugin URI: https://pluginjoy.com/mediaspark
  * Description: Organize your WordPress media with folders, tags, and alt texts. Features enhanced bulk editing, analytics dashboard, free vs pro comparison, auto alt/tags on upload, and premium UI. Upgrade to Pro at pluginjoy.com for advanced features like watermarking, compression, lazy loading, and more.
- * Version: 1.6.2
+ * Version: 1.6.3
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: PluginJoy
@@ -24,7 +24,7 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 // Define plugin constants.
-define( 'MEDIASPARK_VERSION', '1.6.2' );
+define( 'MEDIASPARK_VERSION', '1.6.3' );
 define( 'MEDIASPARK_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MEDIASPARK_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
@@ -232,6 +232,12 @@ function mediaspark_main_page() {
     $tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'analytics';
     ?>
     <div class="wrap" id="mediaspark-main">
+        <!-- PluginJoy logo - Positioned top-right corner -->
+        <div style="position: absolute; top: 10px; right: 10px;">
+            <a href="https://pluginjoy.com" target="_blank" rel="noopener noreferrer" title="Powered by PluginJoy">
+                <img src="<?php echo esc_url( MEDIASPARK_PLUGIN_URL . 'assets/images/pluginjoy-logo.png' ); ?>" alt="PluginJoy Logo" style="width: 50px; height: 50px; border: none;">
+            </a>
+        </div>
         <h1><?php esc_html_e( 'MediaSpark Dashboard', 'mediaspark' ); ?></h1>
         <nav class="nav-tab-wrapper">
             <a href="<?php echo esc_url( add_query_arg( 'tab', 'analytics' ) ); ?>" class="nav-tab <?php echo ( $tab === 'analytics' ) ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Analytics', 'mediaspark' ); ?></a>
@@ -287,6 +293,21 @@ function mediaspark_analytics_page_content() {
     ?>
     <div class="mediaspark-dashboard">
         <h2><?php esc_html_e( 'Media Analytics', 'mediaspark' ); ?></h2>
+        <!-- Cool free feature: Quick Media Search -->
+        <div style="margin-bottom: 20px; padding: 10px; background: #f9f9f9; border-radius: 5px;">
+            <label for="mediaspark-quick-search"><?php esc_html_e( 'Quick Search Media by Name:', 'mediaspark' ); ?></label>
+            <input type="text" id="mediaspark-quick-search" placeholder="<?php esc_html_e( 'Enter media title...', 'mediaspark' ); ?>" style="width: 300px; padding: 5px; margin-left: 10px;" />
+            <button onclick="mediasparkQuickSearch()" class="button" style="margin-left: 5px;"><?php esc_html_e( 'Search', 'mediaspark' ); ?></button>
+            <p style="font-size: 12px; color: #666; margin-top: 5px;"><?php esc_html_e( 'Results open in a new tab in your Media Library.', 'mediaspark' ); ?></p>
+        </div>
+        <script>
+        function mediasparkQuickSearch() {
+            var query = document.getElementById('mediaspark-quick-search').value;
+            if (query) {
+                window.open('upload.php?s=' + encodeURIComponent(query), '_blank');
+            }
+        }
+        </script>
         <div class="stats">
             <div class="stat-box">
                 <h3><?php esc_html_e( 'Total Media', 'mediaspark' ); ?></h3>
@@ -519,3 +540,4 @@ function mediaspark_admin_styles( $hook ) {
         wp_enqueue_style( 'mediaspark-admin', MEDIASPARK_PLUGIN_URL . 'assets/css/mediaspark-admin.css', array(), MEDIASPARK_VERSION );
     }
 }
+?>

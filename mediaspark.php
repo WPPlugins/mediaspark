@@ -3,7 +3,7 @@
  * Plugin Name: MediaSpark
  * Plugin URI: https://pluginjoy.com/mediaspark
  * Description: Organize your WordPress media with folders, tags, and alt texts. Features enhanced bulk editing, analytics dashboard, free vs pro comparison, auto alt/tags on upload, and premium UI. Upgrade to Pro at pluginjoy.com for advanced features like watermarking, compression, lazy loading, and more.
- * Version: 1.6.3
+ * Version: 1.6.4
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: PluginJoy
@@ -24,13 +24,18 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 // Define plugin constants.
-define( 'MEDIASPARK_VERSION', '1.6.3' );
+define( 'MEDIASPARK_VERSION', '1.6.4' );
 define( 'MEDIASPARK_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MEDIASPARK_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
-// Activation hook.
-register_activation_hook( __FILE__, 'mediaspark_activate' );
-function mediaspark_activate() {
+// PluginJoy Ping Setup (voor elke free plugin).
+define( 'PJ_SLUG', 'mediaspark' );
+define( 'PJ_PING_URL', 'https://pluginjoy.com/wp-json/pj/v1/ping' );
+
+// Gecombineerde Activation hook: Oorspronkelijke checks + initial ping.
+register_activation_hook( __FILE__, 'mediaspark_activate_with_ping' );
+function mediaspark_activate_with_ping() {
+    // Oorspronkelijke activatie-logica.
     if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {
         deactivate_plugins( plugin_basename( __FILE__ ) );
         wp_die( esc_html__( 'MediaSpark requires PHP 7.4 or higher.', 'mediaspark' ) );
@@ -42,6 +47,50 @@ function mediaspark_activate() {
     delete_transient( 'mediaspark_plugin_data' );
     delete_transient( 'mediaspark_usage_counts' );
     set_transient( 'mediaspark_activation_time', time(), 14 * DAY_IN_SECONDS );
+
+    // Ping-logica: Send initial ping.
+    if ( function_exists( 'wp_remote_post' ) ) {
+        $body = array(
+            'slug' => PJ_SLUG,
+            'url' => home_url(),
+            'ip' => $_SERVER['REMOTE_ADDR'] ?? '',
+            'action' => 'activate',
+        );
+        wp_remote_post( PJ_PING_URL, array(
+            'body' => $body,
+            'timeout' => 5,
+            'user-agent' => 'PJ-Free-Ping/1.0',
+        ) );
+    }
+    // Schedule weekly cron if not exists.
+    if ( ! wp_next_scheduled( 'pj_weekly_ping_' . PJ_SLUG ) ) {
+        wp_schedule_event( time(), 'weekly', 'pj_weekly_ping_' . PJ_SLUG );
+    }
+}
+
+// Cron hook: Weekly active ping.
+add_action( 'pj_weekly_ping_' . PJ_SLUG, 'pj_send_active_ping' );
+function pj_send_active_ping() {
+    if ( ! function_exists( 'wp_remote_post' ) ) {
+        return;
+    }
+    $body = array(
+        'slug' => PJ_SLUG,
+        'url' => home_url(),
+        'ip' => $_SERVER['REMOTE_ADDR'] ?? '',
+        'action' => 'active',
+    );
+    wp_remote_post( PJ_PING_URL, array(
+        'body' => $body,
+        'timeout' => 5,
+        'user-agent' => 'PJ-Free-Ping/1.0',
+    ) );
+}
+
+// Deactivation: Clear cron.
+register_deactivation_hook( __FILE__, 'pj_clear_cron' );
+function pj_clear_cron() {
+    wp_clear_scheduled_hook( 'pj_weekly_ping_' . PJ_SLUG );
 }
 
 // Register taxonomies.

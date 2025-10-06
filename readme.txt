@@ -3,7 +3,7 @@ Contributors: aacers
 Tags: media folders, media tags, auto alt text, media analytics, bulk media editor.
 Requires at least: 6.0
 Tested up to: 6.8.2
-Stable tag: 1.6.3
+Stable tag: 1.6.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,9 @@ Check our [Product Documentation](https://pluginjoy.com/product/mediaspark-pro/)
 
 == Changelog ==
 
+= 1.6.4 =
+* Added anonymous active install tracking to PluginJoy for better insights (opt-out by deactivating). No personal data shared.
+
 = 1.6.3 =
 * Updated SEO tags and description for better WordPress.org ranking.
 * Added YouTube tutorial link and Pro pricing/docs in readme.
@@ -155,4 +158,5 @@ Check our [Product Documentation](https://pluginjoy.com/product/mediaspark-pro/)
 
 == Upgrade Notice ==
 
-Upgrade to 1.6.3 for enhanced SEO, YouTube tutorial integration, and Pro links. **Ready for unlimited power? Get MediaSpark Pro for just $39** – includes AI alt text, watermarking, unlimited bulk/grid edits, and more. [Learn More & Buy](https://pluginjoy.com/product/mediaspark-pro/).
+= 1.6.4 =
+* Added anonymous active install tracking to PluginJoy for better insights (opt-out by deactivating). No personal data shared.

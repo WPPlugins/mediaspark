@@ -3,22 +3,23 @@
  * Plugin Name: MediaSpark – Organize Your Media Library
  * Plugin URI: https://wordpress.org/plugins/mediaspark/
  * Description: Organize your WordPress media with folders, tags, and bulk editing. Auto alt text, analytics dashboard, and beautiful interface. Upgrade to Pro for watermarking, compression, and lazy loading.
- * Version: 2.0.1
+ * Version: 2.1.0
  * Author: PluginJoy
  * Author URI: https://pluginjoy.com
  * License: GPL v2 or later
  * Text Domain: mediaspark
  * Requires at least: 6.0
- * Tested up to: 6.8
+ * Tested up to: 6.9
  * Requires PHP: 7.4
  */
 
 if (!defined('ABSPATH')) exit;
 
-define('MEDIASPARK_VERSION', '2.0.1');
+define('MEDIASPARK_VERSION', '2.1.0');
 define('MEDIASPARK_FILE', __FILE__);
 define('MEDIASPARK_DIR', plugin_dir_path(__FILE__));
 define('MEDIASPARK_URL', plugin_dir_url(__FILE__));
+define('MEDIASPARK_PRO_URL', 'https://pluginjoy.com/product/mediaspark-pro/');
 
 class MediaSpark {
     private static $instance = null;
@@ -38,12 +39,22 @@ class MediaSpark {
         
         // AJAX
         add_action('wp_ajax_mediaspark_dismiss_review', [$this, 'ajax_dismiss_review']);
+        add_filter('plugin_action_links_' . plugin_basename(MEDIASPARK_FILE), [$this, 'action_links']);
         
         // Bulk actions
         add_filter('bulk_actions-upload', [$this, 'bulk_actions']);
         add_filter('handle_bulk_actions-upload', [$this, 'handle_bulk_actions'], 10, 3);
     }
     
+
+    public function action_links($links) {
+        $extra = [
+            '<a href="' . esc_url(admin_url('upload.php?page=mediaspark')) . '">' . esc_html__('Dashboard', 'mediaspark') . '</a>',
+            '<a href="' . esc_url(MEDIASPARK_PRO_URL) . '" target="_blank" style="color:#9333ea;font-weight:600;">' . esc_html__('Get Pro', 'mediaspark') . '</a>',
+        ];
+        return array_merge($extra, $links);
+    }
+
     public function register_taxonomies() {
         // Media Folders (hierarchical)
         register_taxonomy('mediaspark_folder', 'attachment', [
@@ -152,6 +163,13 @@ class MediaSpark {
     
     private function maybe_show_review_notice() {
         if (get_option('mediaspark_reviewed')) return;
+
+        $install = (int) get_option('mediaspark_install_time', 0);
+        if (!$install) {
+            update_option('mediaspark_install_time', time(), false);
+            return;
+        }
+        if (floor((time() - $install) / DAY_IN_SECONDS) < 7) return;
         
         $screen = get_current_screen();
         if (!$screen || $screen->id !== 'media_page_mediaspark') return;
@@ -375,22 +393,32 @@ class MediaSpark {
         <!-- Pro Features -->
         <?php if (!defined('MEDIASPARK_PRO_VERSION')): ?>
         <div class="mediaspark-pro-card">
-            <h2>⭐ Upgrade to MediaSpark Pro</h2>
-            <p><strong>Get advanced media features for $49 (lifetime license)</strong></p>
-            
+            <div class="mediaspark-pro-head">
+                <h2>⭐ Upgrade to MediaSpark Pro</h2>
+                <span class="mediaspark-pro-pill">Premium AI included</span>
+            </div>
+            <p class="mediaspark-pro-lead">
+                <strong>Stop drowning in unorganized media — let AI clean it up.</strong>
+                Pro adds AI Auto Alt Text, AI image tagging, watermarking, bulk compression, and lazy loading. Powered by Claude Sonnet 4.6 — no API keys needed.
+            </p>
+
             <ul class="mediaspark-pro-features">
-                <li>🖼️ Image Watermarking (text & image watermarks)</li>
-                <li>🗜️ Bulk Image Compression (reduce file sizes)</li>
-                <li>⚡ Lazy Loading (faster page loads)</li>
-                <li>📊 Advanced Analytics (usage tracking, insights)</li>
-                <li>🎨 Image Editing (crop, resize, rotate)</li>
-                <li>🔄 Auto-Optimize on Upload</li>
-                <li>💬 Priority Email Support (24h response)</li>
-                <li>🚀 Lifetime Updates</li>
+                <li>🤖 <strong>AI Auto Alt Text</strong> — Claude generates SEO-friendly alt text for every image</li>
+                <li>🏷️ <strong>AI Image Tagging</strong> — auto-tag your library by content, color, scene</li>
+                <li>🖼️ <strong>Watermarking</strong> — text + image watermarks, batch-applied</li>
+                <li>🗜️ <strong>Bulk Image Compression</strong> — WebP / AVIF with quality tuning</li>
+                <li>⚡ <strong>Lazy Loading + CDN-ready URLs</strong> — faster page loads</li>
+                <li>📊 <strong>Advanced Analytics</strong> — usage tracking, performance insights</li>
+                <li>⚡ <strong>Premium AI credits</strong> — 50 / 200 / 1000 per month, shared with Clarity SEO Pro and SiteFix Pro</li>
+                <li>💬 <strong>Priority support</strong> — 24-hour response, business days</li>
             </ul>
-            
-            <a href="https://pluginjoy.com/product/mediaspark-pro/" target="_blank" class="mediaspark-btn-pro">
-                View Pro Features & Pricing →
+
+            <p class="mediaspark-pro-pricing">
+                From $9.95/mo. 30-day money-back guarantee.
+            </p>
+
+            <a href="<?php echo esc_url(MEDIASPARK_PRO_URL); ?>" target="_blank" rel="noopener" class="mediaspark-btn-pro">
+                View Pro Features &amp; Pricing →
             </a>
         </div>
         <?php endif; ?>

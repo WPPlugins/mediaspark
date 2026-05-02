@@ -1,0 +1,273 @@
+/* MediaSpark Admin Styles */
+.mediaspark-admin {
+    max-width: 1200px;
+    margin: 20px 0;
+}
+
+/* Header */
+.mediaspark-header {
+    background: linear-gradient(135deg, #9333ea, #7e22ce);
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.mediaspark-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mediaspark-header h1 {
+    color: white;
+    margin: 0;
+    font-size: 32px;
+}
+
+.mediaspark-tagline {
+    color: rgba(255, 255, 255, 0.9);
+    margin: 8px 0 0 0;
+}
+
+.mediaspark-version-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Tabs */
+.nav-tab-active {
+    background: #9333ea !important;
+    color: #fff !important;
+    border-color: #9333ea !important;
+}
+
+/* Container */
+.mediaspark-container {
+    max-width: 1200px;
+}
+
+/* Stats Cards */
+.mediaspark-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin: 24px 0;
+}
+
+.mediaspark-stat {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.mediaspark-stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.mediaspark-stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6B7280;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.mediaspark-stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Cards */
+.mediaspark-card {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    margin: 24px 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.mediaspark-card h2 {
+    margin: 0 0 16px 0;
+    font-size: 22px;
+}
+
+.mediaspark-card h3 {
+    margin: 20px 0 10px 0;
+    font-size: 18px;
+}
+
+/* Actions */
+.mediaspark-actions {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.mediaspark-btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.mediaspark-btn-primary {
+    background: linear-gradient(135deg, #9333ea, #7e22ce);
+    color: white;
+}
+
+.mediaspark-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(147, 51, 234, 0.4);
+    color: white;
+}
+
+.mediaspark-btn-secondary {
+    background: #E5E7EB;
+    color: #374151;
+}
+
+.mediaspark-btn-secondary:hover {
+    background: #D1D5DB;
+    color: #374151;
+}
+
+/* Pro Card */
+.mediaspark-pro-card {
+    background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+    border: 3px solid #F59E0B;
+    border-radius: 12px;
+    padding: 32px;
+    margin: 24px 0;
+}
+
+.mediaspark-pro-card h2 {
+    color: #92400E;
+    margin: 0 0 16px 0;
+}
+
+.mediaspark-pro-features {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+}
+
+.mediaspark-pro-features li {
+    padding: 8px 0;
+    color: #78350F;
+    font-size: 16px;
+}
+
+.mediaspark-btn-pro {
+    display: inline-block;
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.mediaspark-btn-pro:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    color: white;
+}
+
+/* Comparison Table */
+.mediaspark-comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.mediaspark-comparison-table thead {
+    background: linear-gradient(135deg, #9333ea, #7e22ce);
+    color: white;
+}
+
+.mediaspark-comparison-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.mediaspark-comparison-table th.free {
+    text-align: center;
+    background: #E5E7EB;
+    color: #374151;
+}
+
+.mediaspark-comparison-table th.pro {
+    text-align: center;
+    background: #F59E0B;
+    color: white;
+}
+
+.mediaspark-comparison-table tbody tr {
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.mediaspark-comparison-table tbody tr:hover {
+    background: #F9FAFB;
+}
+
+.mediaspark-comparison-table tbody tr.pro-only {
+    background: #FEF3C7;
+}
+
+.mediaspark-comparison-table td {
+    padding: 12px 15px;
+}
+
+.mediaspark-comparison-table td.free,
+.mediaspark-comparison-table td.pro {
+    text-align: center;
+    font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mediaspark-header-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .mediaspark-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .mediaspark-actions {
+        flex-direction: column;
+    }
+    
+    .mediaspark-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

@@ -1,0 +1,322 @@
+# Copyright (C) 2025 PluginJoy
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: MediaSpark 1.4.8\n"
+"Report-Msgid-Bugs-To: https://pluginjoy.com/support\n"
+"POT-Creation-Date: 2025-08-20 09:48+0200\n"
+"PO-Revision-Date: 2025-09-21 13:14+0200\n"
+"Last-Translator: Grok <grok@x.ai>\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Grok\n"
+
+#: mediaspark.php:29
+msgid "MediaSpark requires PHP 7.4 or higher."
+msgstr "MediaSparkにはPHP 7.4以上が必要です。"
+
+#: mediaspark.php:34
+msgid "MediaSpark requires WordPress 6.0 or higher."
+msgstr "MediaSparkにはWordPress 6.0以上が必要です。"
+
+#: mediaspark.php:47
+msgid "Media Folders"
+msgstr "メディアフォルダ"
+
+#: mediaspark.php:48
+msgid "Media Folder"
+msgstr "メディアフォルダ"
+
+#: mediaspark.php:49
+msgid "Search Media Folders"
+msgstr "メディアフォルダを検索"
+
+#: mediaspark.php:50
+msgid "All Media Folders"
+msgstr "すべてのメディアフォルダ"
+
+#: mediaspark.php:51
+msgid "Parent Media Folder"
+msgstr "親メディアフォルダ"
+
+#: mediaspark.php:52
+msgid "Parent Media Folder:"
+msgstr "親メディアフォルダ："
+
+#: mediaspark.php:53
+msgid "Edit Media Folder"
+msgstr "メディアフォルダを編集"
+
+#: mediaspark.php:54
+msgid "Update Media Folder"
+msgstr "メディアフォルダを更新"
+
+#: mediaspark.php:55
+msgid "Add New Media Folder"
+msgstr "新しいメディアフォルダを追加"
+
+#: mediaspark.php:56
+msgid "New Media Folder Name"
+msgstr "新しいメディアフォルダ名"
+
+#: mediaspark.php:57
+msgid "Media Folders"
+msgstr "メディアフォルダ"
+
+#: mediaspark.php:71
+msgid "Media Tags"
+msgstr "メディアタグ"
+
+#: mediaspark.php:72
+msgid "Media Tag"
+msgstr "メディアタグ"
+
+#: mediaspark.php:73
+msgid "Search Media Tags"
+msgstr "メディアタグを検索"
+
+#: mediaspark.php:74
+msgid "All Media Tags"
+msgstr "すべてのメディアタグ"
+
+#: mediaspark.php:75
+msgid "Edit Media Tag"
+msgstr "メディアタグを編集"
+
+#: mediaspark.php:76
+msgid "Update Media Tag"
+msgstr "メディアタグを更新"
+
+#: mediaspark.php:77
+msgid "Add New Media Tag"
+msgstr "新しいメディアタグを追加"
+
+#: mediaspark.php:78
+msgid "New Media Tag Name"
+msgstr "新しいメディアタグ名"
+
+#: mediaspark.php:79
+msgid "Media Tags"
+msgstr "メディアタグ"
+
+#: mediaspark.php:80
+msgid "Separate media tags with commas"
+msgstr "メディアタグをカンマで区切る"
+
+#: mediaspark.php:81
+msgid "Add or remove media tags"
+msgstr "メディアタグを追加または削除"
+
+#: mediaspark.php:82
+msgid "Choose from the most used media tags"
+msgstr "最も使用されているメディアタグから選択"
+
+#: mediaspark.php:92
+msgid "MediaSpark Settings"
+msgstr "MediaSpark設定"
+
+#: mediaspark.php:93
+msgid "MediaSpark"
+msgstr "MediaSpark"
+
+#: mediaspark.php:99
+msgid "MediaSpark Analytics"
+msgstr "MediaSpark分析"
+
+#: mediaspark.php:100
+msgid "Media Analytics"
+msgstr "メディア分析"
+
+#: mediaspark.php:116
+msgid "General Settings"
+msgstr "一般設定"
+
+#: mediaspark.php:117
+msgid "Auto Add Tags on Upload"
+msgstr "アップロード時にタグを自動追加"
+
+#: mediaspark.php:118
+msgid "Auto Set Alt Text on Upload"
+msgstr "アップロード時に代替テキストを自動設定"
+
+#: mediaspark.php:119
+msgid "Enable Image Compression Preview"
+msgstr "画像圧縮プレビューを有効化"
+
+#: mediaspark.php:141
+msgid "Automatically add tags based on the first two words of the file title."
+msgstr "ファイルタイトルの最初の2語に基づいてタグを自動的に追加。"
+
+#: mediaspark.php:150
+msgid "Automatically set alt text based on the first two words of the file title."
+msgstr "ファイルタイトルの最初の2語に基づいて代替テキストを自動的に設定。"
+
+#: mediaspark.php:159
+msgid "Enable preview of image compression (one image per session in free version)."
+msgstr "画像圧縮のプレビューを有効化（無料版ではセッションごとに1画像）。"
+
+#: mediaspark.php:176
+msgid "Supercharge Your Media Management with MediaSpark Pro!"
+msgstr "MediaSpark Proでメディア管理を強化！"
+
+#: mediaspark.php:178
+msgid "Unlock advanced tools:"
+msgstr "高度なツールをアンロック："
+
+#: mediaspark.php:180
+msgid "Unlimited bulk editing for tags, alt text, and folders"
+msgstr "タグ、代替テキスト、フォルダの無制限一括編集"
+
+#: mediaspark.php:181
+msgid "AI-powered tag and alt text generation"
+msgstr "AIによるタグと代替テキストの生成"
+
+#: mediaspark.php:182
+msgid "Automatic watermarking"
+msgstr "自動透かし"
+
+#: mediaspark.php:183
+msgid "Bulk image compression and resizing"
+msgstr "一括画像圧縮とリサイズ"
+
+#: mediaspark.php:184
+msgid "WooCommerce auto-tagging"
+msgstr "WooCommerce自動タグ付け"
+
+#: mediaspark.php:185
+msgid "Lazy loading and CDN integration"
+msgstr "遅延読み込みとCDN統合"
+
+#: mediaspark.php:186
+msgid "Advanced analytics with CSV export"
+msgstr "CSVエクスポート付きの高度な分析"
+
+#: mediaspark.php:187
+msgid "Custom media views and SEO optimization"
+msgstr "カスタムメディアビューとSEO最適化"
+
+#: mediaspark.php:189
+msgid "Upgrade to Pro!"
+msgstr "プロにアップグレード！"
+
+#: mediaspark.php:217
+msgid "Get More with MediaSpark Pro!"
+msgstr "MediaSpark Proでさらに多くの機能を利用！"
+
+#: mediaspark.php:219
+msgid "Upgrade for advanced analytics and custom media views."
+msgstr "高度な分析とカスタムメディアビューにアップグレード。"
+
+#: mediaspark.php:221
+msgid "Upgrade to Pro"
+msgstr "プロにアップグレード"
+
+#: mediaspark.php:224
+msgid "Filter images or view usage report."
+msgstr "画像をフィルタリングまたは使用レポートを表示。"
+
+#: mediaspark.php:226
+msgid "View Used Images"
+msgstr "使用中の画像を表示"
+
+#: mediaspark.php:228
+msgid "View Unused Images"
+msgstr "未使用の画像を表示"
+
+#: mediaspark.php:230
+msgid "Refresh Counts"
+msgstr "カウントを更新"
+
+#: mediaspark.php:232
+msgid "Counts reflect images only."
+msgstr "カウントは画像のみを反映。"
+
+#: mediaspark.php:234
+msgid "Media Usage Report"
+msgstr "メディア使用レポート"
+
+#: mediaspark.php:304
+msgid "Tag applied to %d image."
+msgid_plural "Tag applied to %d images."
+msgstr[0] "%d画像にタグを適用。"
+
+#: mediaspark.php:309
+msgid "Alt text applied to %d image."
+msgid_plural "Alt text applied to %d images."
+msgstr[0] "%d画像に代替テキストを適用。"
+
+#: mediaspark.php:314
+msgid "Folder applied to %d image."
+msgid_plural "Folder applied to %d images."
+msgstr[0] "%d画像にフォルダを適用。"
+
+#: mediaspark.php:318
+msgid "Free version limits bulk editing to 5 items. Upgrade to Pro for unlimited editing."
+msgstr "無料版では一括編集を5項目に制限。プロにアップグレードで無制限編集。"
+
+#: mediaspark.php:321
+msgid "No tag entered."
+msgstr "タグが入力されていません。"
+
+#: mediaspark.php:324
+msgid "No alt text entered."
+msgstr "代替テキストが入力されていません。"
+
+#: mediaspark.php:327
+msgid "No folder name entered."
+msgstr "フォルダ名が入力されていません。"
+
+#: mediaspark.php:330
+msgid "Failed to create folder."
+msgstr "フォルダの作成に失敗しました。"
+
+#: mediaspark.php:333
+msgid "You do not have permission to perform this action."
+msgstr "この操作を実行する権限がありません。"
+
+#: mediaspark.php:345
+msgid "MediaSpark bulk actions are available in list view. Switch to list view using the icon in the top-right."
+msgstr "MediaSparkの一括操作はリストビューで利用可能。右上のアイコンでリストビューに切り替え。"
+
+#: mediaspark.php:364
+msgid "Apply Media Tag"
+msgstr "メディアタグを適用"
+
+#: mediaspark.php:365
+msgid "Apply Alt Text"
+msgstr "代替テキストを適用"
+
+#: mediaspark.php:366
+msgid "Apply Media Folder"
+msgstr "メディアフォルダを適用"
+
+#: mediaspark.php:421
+#: mediaspark.php:475
+msgid "Enter tag"
+msgstr "タグを入力"
+
+#: mediaspark.php:424
+#: mediaspark.php:478
+msgid "Enter alt text"
+msgstr "代替テキストを入力"
+
+#: mediaspark.php:427
+#: mediaspark.php:481
+msgid "Enter folder name"
+msgstr "フォルダ名を入力"
+
+#: mediaspark.php:578
+msgid "Used Images:"
+msgstr "使用中の画像："
+
+#: mediaspark.php:578
+msgid "Unused Images:"
+msgstr "未使用の画像："
+
+#: mediaspark.php:581
+msgid "Counts reflect images only. Click \"Refresh Counts\" to update."
+msgstr "カウントは画像のみを反映。「カウントを更新」をクリックして更新。"

@@ -3,7 +3,7 @@ Contributors: aacers
 Tags: image optimization, webp, avif, lazy load, image compression, alt text, ai alt text, image, optimization, performance, lighthouse, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -116,6 +116,12 @@ In your Media Library, select multiple files using checkboxes. Choose a MediaSpa
 6. **Settings** — configure auto alt text and auto compression
 
 == Changelog ==
+
+= 2.1.1 =
+* **New**: v3 review boost — direct 5-star review URL pre-fills rating, lower friction.
+* **New**: Subtle review prompt on the post-edit screen — most users live in Gutenberg, not on plugin admin pages.
+* **New**: \`mediaspark_user_won\` action hook — fires the review prompt immediately after a real success event.
+* **Improved**: Activation time backfill so older installs see the prompt instead of waiting another 7 days.
 
 = 2.1.0 =
 * New: Refreshed Pro upsell card with subscription model + AI features messaging.

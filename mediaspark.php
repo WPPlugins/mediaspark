@@ -6,7 +6,7 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/v3-review-boost.php';
  * Plugin Name: MediaSpark – Organize Your Media Library
  * Plugin URI: https://wordpress.org/plugins/mediaspark/
  * Description: Organize your WordPress media with folders, tags, and bulk editing. Auto alt text, analytics dashboard, and beautiful interface. Upgrade to Pro for watermarking, compression, and lazy loading.
-* Version: 2.1.1
+* Version:     2.1.2
  * Author: PluginJoy
  * Author URI: https://pluginjoy.com
  * License: GPL v2 or later

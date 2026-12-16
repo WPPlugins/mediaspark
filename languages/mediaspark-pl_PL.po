@@ -1,0 +1,557 @@
+# Copyright (C) 2026 PluginJoy by SiteBirds
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: mediaspark 2.2.2\n"
+"Report-Msgid-Bugs-To: https://pluginjoy.com/support/\n"
+"POT-Creation-Date: 2026-12-16 10:01+0000\n"
+"PO-Revision-Date: 2026-12-16 10:01+0000\n"
+"Last-Translator: PluginJoy by SiteBirds <hello@sitebirds.com>\n"
+"Language-Team: Polski <hello@sitebirds.com>\n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Domain: mediaspark\n"
+
+#: mediaspark.php:117 mediaspark.php:549
+msgid "Dashboard"
+msgstr "Kokpit"
+
+#: mediaspark.php:121
+msgid "Get Pro"
+msgstr "Przejdź na Pro"
+
+#: mediaspark.php:137 mediaspark.php:140
+msgid "Media Folders"
+msgstr "Foldery mediów"
+
+#: mediaspark.php:138
+msgid "Media Folder"
+msgstr "Folder mediów"
+
+#: mediaspark.php:139
+msgid "Add New Folder"
+msgstr "Dodaj nowy folder"
+
+#: mediaspark.php:141 mediaspark.php:186
+msgid "All Folders"
+msgstr "Wszystkie foldery"
+
+#: mediaspark.php:159 mediaspark.php:162
+msgid "Media Tags"
+msgstr "Tagi mediów"
+
+#: mediaspark.php:160
+msgid "Media Tag"
+msgstr "Tag mediów"
+
+#: mediaspark.php:161
+msgid "Add New Tag"
+msgstr "Dodaj nowy tag"
+
+#: mediaspark.php:163 mediaspark.php:187
+msgid "All Tags"
+msgstr "Wszystkie tagi"
+
+#: mediaspark.php:324 mediaspark.php:325 mediaspark.php:537
+msgid "MediaSpark"
+msgstr "MediaSpark"
+
+#: mediaspark.php:333 mediaspark.php:334 mediaspark.php:1136
+msgid "Bulk Assign"
+msgstr "Masowe przypisywanie"
+
+#: mediaspark.php:409
+#, php-format
+msgid "%d media item(s) updated successfully!"
+msgstr "Zaktualizowano pomyślnie %d elementów mediów!"
+
+#: mediaspark.php:448
+#, php-format
+msgid "You've been organizing your media with MediaSpark for %d days!"
+msgstr "Organizujesz swoje media z MediaSpark już od %d dni!"
+
+#: mediaspark.php:458
+#, php-format
+msgid "You've created %d folders & tags. A quick review on WordPress.org helps other site owners discover MediaSpark!"
+msgstr "Utworzyłeś(-aś) już %d folderów i tagów. Krótka opinia na WordPress.org pomoże innym właścicielom witryn odkryć MediaSpark!"
+
+#: mediaspark.php:465
+msgid "Leave a Review"
+msgstr "Wystaw opinię"
+
+#: mediaspark.php:467
+msgid "I already did"
+msgstr "Już to zrobiłem(-am)"
+
+#: mediaspark.php:468
+msgid "Dismiss"
+msgstr "Odrzuć"
+
+#: mediaspark.php:492
+msgid "Unauthorized"
+msgstr "Brak autoryzacji"
+
+#: mediaspark.php:521 mediaspark.php:1052 mediaspark.php:1126
+msgid "Unauthorized access."
+msgstr "Nieautoryzowany dostęp."
+
+#: mediaspark.php:538
+msgid "Organize & Optimize Your WordPress Media Library"
+msgstr "Porządkuj i optymalizuj swoją Bibliotekę mediów WordPress"
+
+#: mediaspark.php:541
+msgid "PRO"
+msgstr "PRO"
+
+#: mediaspark.php:541 mediaspark.php:928
+msgid "Free"
+msgstr "Free"
+
+#: mediaspark.php:552
+msgid "Settings"
+msgstr "Ustawienia"
+
+#: mediaspark.php:556
+msgid "Free vs Pro"
+msgstr "Free vs Pro"
+
+#: mediaspark.php:669
+msgid "Total Images"
+msgstr "Wszystkie obrazy"
+
+#: mediaspark.php:677
+msgid "Attached Media"
+msgstr "Przypisane media"
+
+#: mediaspark.php:685
+msgid "Unattached"
+msgstr "Nieprzypisane"
+
+#: mediaspark.php:693
+msgid "Missing Alt Text"
+msgstr "Brakujący tekst alt"
+
+#: mediaspark.php:701
+msgid "Folders"
+msgstr "Foldery"
+
+#: mediaspark.php:709
+msgid "Tags"
+msgstr "Tagi"
+
+#: mediaspark.php:716
+msgid "Quick Actions"
+msgstr "Szybkie działania"
+
+#: mediaspark.php:717
+msgid "Organize and filter your media library with these tools:"
+msgstr "Porządkuj i filtruj Bibliotekę mediów za pomocą tych narzędzi:"
+
+#: mediaspark.php:721
+msgid "Open Media Library (List View)"
+msgstr "Otwórz Bibliotekę mediów (Widok listy)"
+
+#: mediaspark.php:724
+msgid "Manage Folders"
+msgstr "Zarządzaj folderami"
+
+#: mediaspark.php:727
+msgid "Manage Tags"
+msgstr "Zarządzaj tagami"
+
+#: mediaspark.php:733
+msgid "Quick Search"
+msgstr "Szybkie wyszukiwanie"
+
+#: mediaspark.php:734
+msgid "Find media files by title or keyword:"
+msgstr "Znajdź pliki mediów po tytule lub słowie kluczowym:"
+
+#: mediaspark.php:738
+msgid "Enter media title..."
+msgstr "Wpisz tytuł pliku mediów..."
+
+#: mediaspark.php:740
+msgid "Search"
+msgstr "Szukaj"
+
+#: mediaspark.php:758
+msgid "Upgrade to MediaSpark Pro"
+msgstr "Uaktualnij do MediaSpark Pro"
+
+#: mediaspark.php:759
+msgid "Premium AI included"
+msgstr "AI klasy premium w cenie"
+
+#: mediaspark.php:762
+msgid "Take your media library from organized to effortless."
+msgstr "Przenieś swoją Bibliotekę mediów z uporządkowanej na bezwysiłkową."
+
+#: mediaspark.php:763
+msgid "MediaSpark Pro adds AI Vision Alt Text, AI Image Tagging, batch watermarking, WebP/AVIF compression, and shared PluginJoy AI credits — no API keys needed."
+msgstr "MediaSpark Pro dodaje Tekst alt AI Vision, tagowanie obrazów AI, masowe znaki wodne, kompresję WebP/AVIF i wspólne kredyty AI PluginJoy — bez kluczy API."
+
+#: mediaspark.php:767
+msgid "AI Vision Alt Text"
+msgstr "Tekst alt AI Vision"
+
+#: mediaspark.php:767
+msgid "SEO-friendly alt text generated from image content"
+msgstr "Przyjazny dla SEO tekst alt generowany na podstawie zawartości obrazu"
+
+#: mediaspark.php:768
+msgid "AI Image Tagging"
+msgstr "Tagowanie obrazów AI"
+
+#: mediaspark.php:768
+msgid "auto-tag by scene, subject, and style"
+msgstr "automatyczne tagowanie według sceny, tematu i stylu"
+
+#: mediaspark.php:769
+msgid "Batch Watermarking"
+msgstr "Masowe znaki wodne"
+
+#: mediaspark.php:769
+msgid "text and logo watermarks applied in bulk"
+msgstr "tekstowe i graficzne znaki wodne nakładane masowo"
+
+#: mediaspark.php:770
+msgid "WebP & AVIF Compression"
+msgstr "Kompresja WebP i AVIF"
+
+#: mediaspark.php:770
+msgid "smaller files and faster Core Web Vitals"
+msgstr "mniejsze pliki i szybsze wskaźniki Core Web Vitals"
+
+#: mediaspark.php:771
+msgid "Shared PluginJoy AI Credits & Priority Support"
+msgstr "Wspólne kredyty AI PluginJoy i priorytetowe wsparcie"
+
+#: mediaspark.php:775
+msgid "30-day money-back guarantee. Credits shared across all PluginJoy Pro plugins."
+msgstr "30-dniowa gwarancja zwrotu pieniędzy. Kredyty są współdzielone we wszystkich wtyczkach PluginJoy Pro."
+
+#: mediaspark.php:779
+msgid "View MediaSpark Pro Features & Pricing →"
+msgstr "Zobacz funkcje i cennik MediaSpark Pro →"
+
+#: mediaspark.php:785
+msgid "Organization Tips"
+msgstr "Wskazówki dotyczące organizacji"
+
+#: mediaspark.php:787
+msgid "Create hierarchical folders"
+msgstr "Twórz hierarchiczne foldery"
+
+#: mediaspark.php:787
+msgid "group images by Blog, Products, Landing Pages, or Clients."
+msgstr "grupuj obrazy według działów: Blog, Produkty, Strony docelowe lub Klienci."
+
+#: mediaspark.php:788
+msgid "Filter directly in Media Library"
+msgstr "Filtruj bezpośrednio w Bibliotece mediów"
+
+#: mediaspark.php:788
+msgid "use the Folder and Tag dropdowns in List View."
+msgstr "użyj list rozwijanych Folder i Tag w Widoku listy."
+
+#: mediaspark.php:789
+msgid "Enable Auto Alt Text & Native Lazy Loading"
+msgstr "Włącz automatyczny tekst alt i natywne leniwe ładowanie"
+
+#: mediaspark.php:789
+msgid "boost accessibility and page speed automatically."
+msgstr "automatycznie popraw dostępność i szybkość ładowania strony."
+
+#: mediaspark.php:790
+msgid "Bulk assign in seconds"
+msgstr "Masowo przypisuj w kilka sekund"
+
+#: mediaspark.php:790
+msgid "select multiple images in the Media Library and pick a MediaSpark bulk action."
+msgstr "zaznacz wiele obrazów w Bibliotece mediów i wybierz masowe działanie MediaSpark."
+
+#: mediaspark.php:806
+msgid "MediaSpark Settings"
+msgstr "Ustawienia MediaSpark"
+
+#: mediaspark.php:807
+msgid "Configure automatic media organization and performance defaults:"
+msgstr "Skonfiguruj domyślne ustawienia automatycznej organizacji i wydajności mediów:"
+
+#: mediaspark.php:814
+msgid "Auto Add Alt Text"
+msgstr "Automatycznie dodawaj tekst alt"
+
+#: mediaspark.php:818
+msgid "Automatically generate alt text from the filename on upload (if empty)"
+msgstr "Automatycznie generuj tekst alt z nazwy pliku podczas przesyłania (jeśli pusty)"
+
+#: mediaspark.php:821
+msgid "Improves SEO and accessibility by ensuring newly uploaded images have descriptive alt text."
+msgstr "Poprawia SEO i dostępność, zapewniając nowo przesyłanym obrazom opisowy tekst alt."
+
+#: mediaspark.php:827
+msgid "Auto Add Tags"
+msgstr "Automatycznie dodawaj tagi"
+
+#: mediaspark.php:831
+msgid "Automatically add tags from the filename on upload"
+msgstr "Automatycznie dodawaj tagi z nazwy pliku podczas przesyłania"
+
+#: mediaspark.php:834
+msgid "Creates MediaSpark tags from the first two words of the uploaded file title."
+msgstr "Tworzy tagi MediaSpark z dwóch pierwszych słów tytułu przesyłanego pliku."
+
+#: mediaspark.php:840
+msgid "Native Lazy Loading"
+msgstr "Natywne leniwe ładowanie (Lazy Loading)"
+
+#: mediaspark.php:844
+msgid "Add native loading=\"lazy\" and decoding=\"async\" attributes to frontend images"
+msgstr "Dodaj natywne atrybuty loading=\"lazy\" i decoding=\"async\" do obrazów na froncie witryny"
+
+#: mediaspark.php:847
+msgid "Filter-only enhancement with zero frontend JavaScript."
+msgstr "Ulepszenie oparte wyłącznie na filtrach — zero JavaScript na froncie."
+
+#: mediaspark.php:859
+msgid "On-Upload WebP / AVIF"
+msgstr "Konwersja WebP / AVIF przy przesyłaniu"
+
+#: mediaspark.php:862
+msgid "Keep original JPEG / PNG"
+msgstr "Zachowaj oryginalny JPEG / PNG"
+
+#: mediaspark.php:863
+msgid "Auto-convert new uploads to WebP (Recommended)"
+msgstr "Automatycznie konwertuj nowe pliki do WebP (zalecane)"
+
+#: mediaspark.php:864
+msgid "Auto-convert new uploads to AVIF (smallest files)"
+msgstr "Automatycznie konwertuj nowe pliki do AVIF (najmniejsze pliki)"
+
+#: mediaspark.php:867
+msgid "Quality:"
+msgstr "Jakość:"
+
+#: mediaspark.php:874
+#, php-format
+msgid "Local GD/Imagick conversion on upload — unlimited images, zero external quotas. Server status: WebP %1$s · AVIF %2$s."
+msgstr "Lokalna konwersja GD/Imagick przy przesyłaniu — bez limitu obrazów i zewnętrznych limitów. Status serwera: WebP %1$s · AVIF %2$s."
+
+#: mediaspark.php:875 mediaspark.php:876
+msgid "Supported"
+msgstr "Obsługiwane"
+
+#: mediaspark.php:875 mediaspark.php:876
+msgid "Unavailable"
+msgstr "Niedostępne"
+
+#: mediaspark.php:889
+msgid "How to Use MediaSpark"
+msgstr "Jak korzystać z MediaSpark"
+
+#: mediaspark.php:891
+msgid "Organize with Folders:"
+msgstr "Porządkuj za pomocą folderów:"
+
+#: mediaspark.php:891
+msgid "Go to Media → Media Folders to build hierarchical folders."
+msgstr "Przejdź do Media → Foldery mediów, aby tworzyć hierarchiczne foldery."
+
+#: mediaspark.php:892
+msgid "Tag Your Media:"
+msgstr "Taguj swoje media:"
+
+#: mediaspark.php:892
+msgid "Go to Media → Media Tags to label files by topic or campaign."
+msgstr "Przejdź do Media → Tagi mediów, aby oznaczać pliki według tematu lub kampanii."
+
+#: mediaspark.php:893
+msgid "Filter in Media Library:"
+msgstr "Filtruj w Bibliotece mediów:"
+
+#: mediaspark.php:893
+msgid "Switch the Media Library to List View to filter by folder or tag."
+msgstr "Przełącz Bibliotekę mediów na Widok listy, aby filtrować według folderu lub tagu."
+
+#: mediaspark.php:894
+msgid "Bulk Edit Media:"
+msgstr "Masowo edytuj media:"
+
+#: mediaspark.php:894
+msgid "Select multiple files and choose Assign to Folder, Assign Tags, Set Alt Text from Title, or Set Custom Alt Text."
+msgstr "Zaznacz wiele plików i wybierz: Przypisz do folderu, Przypisz tagi, Ustaw tekst alt z tytułu lub Ustaw własny tekst alt."
+
+#: mediaspark.php:905
+msgid "Hierarchical Media Folders"
+msgstr "Hierarchiczne foldery mediów"
+
+#: mediaspark.php:906
+msgid "Flat Media Tags"
+msgstr "Płaskie tagi mediów"
+
+#: mediaspark.php:907
+msgid "Media Library Folder & Tag Filters"
+msgstr "Filtry folderów i tagów w Bibliotece mediów"
+
+#: mediaspark.php:908
+msgid "Auto Alt Text & Auto Tags on Upload"
+msgstr "Automatyczny tekst alt i tagi przy przesyłaniu"
+
+#: mediaspark.php:909
+msgid "Bulk Assign Folders, Tags & Alt Text"
+msgstr "Masowe przypisywanie folderów, tagów i tekstu alt"
+
+#: mediaspark.php:910
+msgid "On-Upload WebP & AVIF Conversion (GD / Imagick)"
+msgstr "Konwersja WebP i AVIF przy przesyłaniu (GD / Imagick)"
+
+#: mediaspark.php:911
+msgid "Native Lazy Loading & Async Decoding"
+msgstr "Natywne leniwe ładowanie i asynchroniczne dekodowanie"
+
+#: mediaspark.php:912
+msgid "Media Analytics & Missing-Alt Dashboard"
+msgstr "Analityka mediów i kokpit brakujących tekstów alt"
+
+#: mediaspark.php:913
+msgid "AI Vision Alt Text (30+ languages)"
+msgstr "Tekst alt AI Vision (30+ języków)"
+
+#: mediaspark.php:914
+msgid "AI Automatic Image Tagging"
+msgstr "Automatyczne tagowanie obrazów przez AI"
+
+#: mediaspark.php:915
+msgid "Bulk WebP & AVIF Compression for Existing Library + EXIF Strip"
+msgstr "Masowa kompresja WebP i AVIF dla istniejącej biblioteki + usuwanie EXIF"
+
+#: mediaspark.php:916
+msgid "Batch Text & Logo Watermarking"
+msgstr "Masowe znakowanie wodne tekstem i logo"
+
+#: mediaspark.php:917
+msgid "Priority Support & Shared PluginJoy AI Credits"
+msgstr "Priorytetowe wsparcie i wspólne kredyty AI PluginJoy"
+
+#: mediaspark.php:921
+msgid "Free vs Pro Comparison"
+msgstr "Porównanie Free i Pro"
+
+#: mediaspark.php:922
+msgid "See what is included in MediaSpark Free and MediaSpark Pro:"
+msgstr "Zobacz, co zawiera MediaSpark Free i MediaSpark Pro:"
+
+#: mediaspark.php:927
+msgid "Feature"
+msgstr "Funkcja"
+
+#: mediaspark.php:929
+msgid "Pro"
+msgstr "Pro"
+
+#: mediaspark.php:945
+msgid "Explore MediaSpark Pro on PluginJoy →"
+msgstr "Poznaj MediaSpark Pro na PluginJoy →"
+
+#: mediaspark.php:948
+msgid "30-day money-back guarantee · Shared AI credits across PluginJoy Pro plugins"
+msgstr "30-dniowa gwarancja zwrotu pieniędzy · Wspólne kredyty AI we wtyczkach PluginJoy Pro"
+
+#: mediaspark.php:962
+msgid "MediaSpark: Assign to Folder"
+msgstr "MediaSpark: Przypisz do folderu"
+
+#: mediaspark.php:963
+msgid "MediaSpark: Assign Tags"
+msgstr "MediaSpark: Przypisz tagi"
+
+#: mediaspark.php:964
+msgid "MediaSpark: Set Alt Text from Title"
+msgstr "MediaSpark: Ustaw tekst alt z tytułu"
+
+#: mediaspark.php:965
+msgid "MediaSpark: Set Custom Alt Text"
+msgstr "MediaSpark: Ustaw własny tekst alt"
+
+#: mediaspark.php:1057
+msgid "Security check failed."
+msgstr "Weryfikacja bezpieczeństwa nie powiodła się."
+
+#: mediaspark.php:1137
+msgid "Please select media items from the Media Library and choose a MediaSpark bulk action."
+msgstr "Zaznacz elementy mediów w Bibliotece mediów i wybierz masowe działanie MediaSpark."
+
+#: mediaspark.php:1138
+msgid "Back to Media Library"
+msgstr "Powrót do Biblioteki mediów"
+
+#: mediaspark.php:1143
+msgid "Alt Text"
+msgstr "Tekst alt"
+
+#: mediaspark.php:1146
+msgid "Folder"
+msgstr "Folder"
+
+#: mediaspark.php:1149
+msgid "Tag"
+msgstr "Tag"
+
+#: mediaspark.php:1160
+#, php-format
+msgid "MediaSpark – Bulk Assign %s"
+msgstr "MediaSpark – Masowe przypisanie: %s"
+
+#: mediaspark.php:1169
+#, php-format
+msgid "Apply %1$s to %2$d selected media item(s)"
+msgstr "Zastosuj %1$s do %2$d zaznaczonych elementów mediów"
+
+#: mediaspark.php:1185
+msgid "Enter Alt Text:"
+msgstr "Wpisz tekst alt:"
+
+#: mediaspark.php:1192
+#, php-format
+msgid "This alt text will be applied to all %d selected file(s)."
+msgstr "Ten tekst alt zostanie zastosowany do wszystkich %d zaznaczonych plików."
+
+#: mediaspark.php:1204
+#, php-format
+msgid "Select %s:"
+msgstr "Wybierz %s:"
+
+#: mediaspark.php:1210
+msgid "-- Select --"
+msgstr "-- Wybierz --"
+
+#: mediaspark.php:1232
+#, php-format
+msgid "Or Create New %s:"
+msgstr "Lub utwórz nowy (%s):"
+
+#: mediaspark.php:1239
+msgid "Leave blank to use the selection above."
+msgstr "Pozostaw puste, aby użyć powyższego wyboru."
+
+#: mediaspark.php:1249
+msgid "Apply to Selected Files"
+msgstr "Zastosuj do zaznaczonych plików"
+
+#: mediaspark.php:1250
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: mediaspark.php:1266
+msgid "MediaSpark requires PHP 7.4 or higher."
+msgstr "MediaSpark wymaga PHP 7.4 lub nowszego."
+
+#: mediaspark.php:1270
+msgid "MediaSpark requires WordPress 6.0 or higher."
+msgstr "MediaSpark wymaga WordPress 6.0 lub nowszego."

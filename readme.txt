@@ -4,7 +4,7 @@ Donate link: https://pluginjoy.com/plugins/mediaspark/
 Tags: media library, media folders, webp, avif, alt text
 Requires at least: 6.0
 Tested up to: 6.9
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -74,6 +74,10 @@ MediaSpark Free includes unlimited hierarchical folders, flat tags, Media Librar
 3. Settings tab for auto alt text, auto tags, and native lazy loading.
 
 == Changelog ==
+
+= 2.2.2 =
+* **New:** Complete native translations for 23 languages (24 incl. English: NL, DE, FR, ES, IT, PT-BR, JA, PL, KO, ZH-CN, ZH-TW, TR, SV, DA, NB, FI, CS, ID, VI, RU, RO, UK, AR) with fast WordPress 6.5+ `.l10n.php` files and updated `.pot` catalog.
+* **Improved:** Full WordPress 6.9 i18n compatibility (`Domain Path: /languages` and `init` textdomain loading).
 
 = 2.2.1 =
 * **New:** Native GD/Imagick on-upload WebP & AVIF conversion (`image_editor_output_format`) with configurable quality (60–95) and live server support detection.

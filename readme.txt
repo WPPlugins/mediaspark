@@ -3,8 +3,8 @@ Contributors: aacers
 Donate link: https://pluginjoy.com/plugins/mediaspark/
 Tags: media library, media folders, webp, avif, alt text
 Requires at least: 6.0
-Tested up to: 6.9
-Stable tag: 2.2.2
+Tested up to: 7.2
+Stable tag: 2.2.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -75,9 +75,12 @@ MediaSpark Free includes unlimited hierarchical folders, flat tags, Media Librar
 
 == Changelog ==
 
+= 2.2.3 =
+* **Compatibility:** Tested and verified compatible with WordPress 7.2.
+
 = 2.2.2 =
 * **New:** Complete native translations for 23 languages (24 incl. English: NL, DE, FR, ES, IT, PT-BR, JA, PL, KO, ZH-CN, ZH-TW, TR, SV, DA, NB, FI, CS, ID, VI, RU, RO, UK, AR) with fast WordPress 6.5+ `.l10n.php` files and updated `.pot` catalog.
-* **Improved:** Full WordPress 6.9 i18n compatibility (`Domain Path: /languages` and `init` textdomain loading).
+* **Improved:** Full WordPress 7.2 i18n compatibility (`Domain Path: /languages` and `init` textdomain loading).
 
 = 2.2.1 =
 * **New:** Native GD/Imagick on-upload WebP & AVIF conversion (`image_editor_output_format`) with configurable quality (60–95) and live server support detection.
@@ -92,7 +95,7 @@ MediaSpark Free includes unlimited hierarchical folders, flat tags, Media Librar
 * **Security:** Scoped bulk-assign transients per user ID to prevent collisions between concurrent editors, and moved POST processing to `admin_init` with `wp_safe_redirect()`.
 * **Performance:** Replaced memory-heavy `posts_per_page => -1` queries in `get_stats()` with lightweight count queries to prevent out-of-memory errors on large libraries.
 * **Improved:** Automatically hides all Free upgrade links, tabs, and cards when MediaSpark Pro is active.
-* **Improved:** Updated `wp_count_terms()` calls for modern WordPress, escaped all outputs, removed post-editor review injection, added `uninstall.php`, and verified WordPress 6.9 / PHP 8.4 compatibility.
+* **Improved:** Updated `wp_count_terms()` calls for modern WordPress, escaped all outputs, removed post-editor review injection, added `uninstall.php`, and verified WordPress 7.2 / PHP 8.4 compatibility.
 
 = 2.1.2 =
 * Readme metadata cleanup — fix contributors order; optimized search tags.

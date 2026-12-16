@@ -3,7 +3,7 @@
  * Plugin Name:       MediaSpark – Organize & Optimize Your Media Library
  * Plugin URI:        https://wordpress.org/plugins/mediaspark/
  * Description:       Organize your WordPress media library with folders, tags, instant dropdown filters, bulk alt-text editing, native lazy loading, and a fast analytics dashboard.
- * Version:           2.2.0
+ * Version:           2.2.1
  * Author:            PluginJoy
  * Author URI:        https://pluginjoy.com
  * License:           GPL-2.0-or-later
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MEDIASPARK_VERSION', '2.2.0' );
+define( 'MEDIASPARK_VERSION', '2.2.1' );
 define( 'MEDIASPARK_FILE', __FILE__ );
 define( 'MEDIASPARK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MEDIASPARK_URL', plugin_dir_url( __FILE__ ) );
@@ -82,6 +82,10 @@ final class MediaSpark {
 
 		// Filter-only native lazy loading & async decoding.
 		add_filter( 'wp_get_attachment_image_attributes', array( $this, 'enhance_image_attributes' ), 10, 1 );
+
+		// Native GD/Imagick on-upload WebP / AVIF conversion.
+		add_filter( 'image_editor_output_format', array( $this, 'filter_upload_output_format' ), 10, 1 );
+		add_filter( 'wp_editor_set_quality', array( $this, 'filter_upload_quality' ), 10, 2 );
 
 		// Media Library dropdown filters (list view).
 		add_action( 'restrict_manage_posts', array( $this, 'render_library_filters' ) );
@@ -269,6 +273,50 @@ final class MediaSpark {
 	}
 
 	/**
+	 * Convert newly uploaded JPEG/PNG images to WebP or AVIF via WordPress's native GD/Imagick editor.
+	 *
+	 * @param array $formats Existing MIME output format map.
+	 * @return array
+	 */
+	public function filter_upload_output_format( $formats ) {
+		$options = get_option( 'mediaspark_options', array() );
+		$target  = isset( $options['modern_format'] ) ? (string) $options['modern_format'] : 'none';
+		if ( ! in_array( $target, array( 'webp', 'avif' ), true ) ) {
+			return $formats;
+		}
+		$mime = 'image/' . $target;
+		if ( ! function_exists( 'wp_image_editor_supports' ) || ! wp_image_editor_supports( array( 'mime_type' => $mime ) ) ) {
+			if ( 'avif' === $target && function_exists( 'wp_image_editor_supports' ) && wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ) {
+				$mime = 'image/webp';
+			} else {
+				return $formats;
+			}
+		}
+		$formats['image/jpeg'] = $mime;
+		$formats['image/png']  = $mime;
+		return $formats;
+	}
+
+	/**
+	 * Apply configured compression quality when encoding WebP or AVIF uploads.
+	 *
+	 * @param int    $quality   Default quality.
+	 * @param string $mime_type Output MIME type.
+	 * @return int
+	 */
+	public function filter_upload_quality( $quality, $mime_type = '' ) {
+		if ( ! in_array( $mime_type, array( 'image/webp', 'image/avif' ), true ) ) {
+			return $quality;
+		}
+		$options = get_option( 'mediaspark_options', array() );
+		$custom  = isset( $options['modern_quality'] ) ? absint( $options['modern_quality'] ) : 82;
+		if ( $custom >= 60 && $custom <= 95 ) {
+			return $custom;
+		}
+		return $quality;
+	}
+
+	/**
 	 * Register MediaSpark admin pages.
 	 */
 	public function admin_menu() {
@@ -320,10 +368,18 @@ final class MediaSpark {
 		if ( ! is_array( $input ) ) {
 			$input = array();
 		}
+		$fmt = isset( $input['modern_format'] ) ? sanitize_key( $input['modern_format'] ) : 'none';
+		if ( ! in_array( $fmt, array( 'none', 'webp', 'avif' ), true ) ) {
+			$fmt = 'none';
+		}
+		$qual = isset( $input['modern_quality'] ) ? absint( $input['modern_quality'] ) : 82;
+		$qual = max( 60, min( 95, $qual ) );
 		return array(
 			'auto_alt'       => ! empty( $input['auto_alt'] ) ? 1 : 0,
 			'auto_tags'      => ! empty( $input['auto_tags'] ) ? 1 : 0,
 			'auto_lazy_load' => ! empty( $input['auto_lazy_load'] ) ? 1 : 0,
+			'modern_format'  => $fmt,
+			'modern_quality' => $qual,
 		);
 	}
 
@@ -792,6 +848,37 @@ final class MediaSpark {
 							</p>
 						</td>
 					</tr>
+
+					<?php
+					$webp_ok = function_exists( 'wp_image_editor_supports' ) && wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) );
+					$avif_ok = function_exists( 'wp_image_editor_supports' ) && wp_image_editor_supports( array( 'mime_type' => 'image/avif' ) );
+					$cur_fmt = isset( $options['modern_format'] ) ? (string) $options['modern_format'] : 'none';
+					$cur_q   = isset( $options['modern_quality'] ) ? absint( $options['modern_quality'] ) : 82;
+					?>
+					<tr>
+						<th scope="row"><label for="mediaspark-modern-format"><?php esc_html_e( 'On-Upload WebP / AVIF', 'mediaspark' ); ?></label></th>
+						<td>
+							<select id="mediaspark-modern-format" name="mediaspark_options[modern_format]">
+								<option value="none" <?php selected( $cur_fmt, 'none' ); ?>><?php esc_html_e( 'Keep original JPEG / PNG', 'mediaspark' ); ?></option>
+								<option value="webp" <?php selected( $cur_fmt, 'webp' ); ?> <?php disabled( ! $webp_ok ); ?>><?php esc_html_e( 'Auto-convert new uploads to WebP (Recommended)', 'mediaspark' ); ?></option>
+								<option value="avif" <?php selected( $cur_fmt, 'avif' ); ?> <?php disabled( ! $avif_ok ); ?>><?php esc_html_e( 'Auto-convert new uploads to AVIF (smallest files)', 'mediaspark' ); ?></option>
+							</select>
+							<label style="margin-left:12px;">
+								<?php esc_html_e( 'Quality:', 'mediaspark' ); ?>
+								<input type="number" name="mediaspark_options[modern_quality]" min="60" max="95" value="<?php echo esc_attr( (string) $cur_q ); ?>" style="width:72px;">
+							</label>
+							<p class="description">
+								<?php
+								printf(
+									/* translators: 1: WebP server support label, 2: AVIF server support label. */
+									esc_html__( 'Local GD/Imagick conversion on upload — unlimited images, zero external quotas. Server status: WebP %1$s · AVIF %2$s.', 'mediaspark' ),
+									$webp_ok ? esc_html__( 'Supported', 'mediaspark' ) : esc_html__( 'Unavailable', 'mediaspark' ),
+									$avif_ok ? esc_html__( 'Supported', 'mediaspark' ) : esc_html__( 'Unavailable', 'mediaspark' )
+								);
+								?>
+							</p>
+						</td>
+					</tr>
 				</table>
 
 				<?php submit_button(); ?>
@@ -820,11 +907,12 @@ final class MediaSpark {
 			array( __( 'Media Library Folder & Tag Filters', 'mediaspark' ), true, true ),
 			array( __( 'Auto Alt Text & Auto Tags on Upload', 'mediaspark' ), true, true ),
 			array( __( 'Bulk Assign Folders, Tags & Alt Text', 'mediaspark' ), true, true ),
+			array( __( 'On-Upload WebP & AVIF Conversion (GD / Imagick)', 'mediaspark' ), true, true ),
 			array( __( 'Native Lazy Loading & Async Decoding', 'mediaspark' ), true, true ),
 			array( __( 'Media Analytics & Missing-Alt Dashboard', 'mediaspark' ), true, true ),
 			array( __( 'AI Vision Alt Text (30+ languages)', 'mediaspark' ), false, true ),
 			array( __( 'AI Automatic Image Tagging', 'mediaspark' ), false, true ),
-			array( __( 'WebP & AVIF Bulk Compression', 'mediaspark' ), false, true ),
+			array( __( 'Bulk WebP & AVIF Compression for Existing Library + EXIF Strip', 'mediaspark' ), false, true ),
 			array( __( 'Batch Text & Logo Watermarking', 'mediaspark' ), false, true ),
 			array( __( 'Priority Support & Shared PluginJoy AI Credits', 'mediaspark' ), false, true ),
 		);

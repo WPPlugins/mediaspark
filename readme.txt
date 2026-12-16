@@ -1,15 +1,15 @@
-=== MediaSpark – Media Library Folders, Tags & Alt Text ===
+=== MediaSpark – Media Folders, WebP/AVIF & Alt Text ===
 Contributors: aacers
 Donate link: https://pluginjoy.com/plugins/mediaspark/
-Tags: media library, media folders, alt text, lazy load, media manager
+Tags: media library, media folders, webp, avif, alt text
 Requires at least: 6.0
 Tested up to: 6.9
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Organize your WordPress media library with folders, tags, instant filters, bulk alt-text editing, and filter-only native lazy loading.
+Organize your WordPress media library with folders, tags, instant filters, on-upload WebP/AVIF conversion, bulk alt text, and lazy loading.
 
 == Description ==
 
@@ -24,6 +24,7 @@ Built on a clean, WordPress-native architecture using custom taxonomies and ligh
 * **Media Library Dropdown Filters** — filter your Media Library list view directly by folder or tag.
 * **Auto Alt Text & Auto Tags on Upload** — automatically generate clean alt text and tags from filenames whenever new images are uploaded.
 * **Bulk Edit Actions** — select multiple media files and bulk-assign folders, bulk-assign tags, auto-set alt text from title, or set custom alt text in one step.
+* **On-Upload WebP & AVIF Conversion** — automatically convert new JPEG/PNG uploads to WebP or AVIF using your server's native GD or Imagick library with configurable quality and zero external quotas.
 * **Native Lazy Loading & Async Decoding** — optional filter-only `loading="lazy"` and `decoding="async"` attributes with zero frontend JavaScript.
 * **Media Analytics Dashboard** — see total images, attached vs unattached counts, images missing alt text, folders, and tags at a glance.
 * **Fast on large libraries** — lightweight queries designed to avoid memory spikes even on sites with thousands of images.
@@ -74,6 +75,9 @@ MediaSpark Free includes unlimited hierarchical folders, flat tags, Media Librar
 
 == Changelog ==
 
+= 2.2.1 =
+* **New:** Native GD/Imagick on-upload WebP & AVIF conversion (`image_editor_output_format`) with configurable quality (60–95) and live server support detection.
+
 = 2.2.0 =
 * **New:** Media Library Folder & Tag dropdown filters in List View (`restrict_manage_posts`).
 * **New:** Filter-only native lazy loading (`loading="lazy" decoding="async"`) option in Settings.
@@ -102,6 +106,9 @@ MediaSpark Free includes unlimited hierarchical folders, flat tags, Media Librar
 * Redesigned dashboard with stats cards and settings tabs.
 
 == Upgrade Notice ==
+
+= 2.2.1 =
+Adds native on-upload WebP & AVIF conversion using your server's GD or Imagick library, with configurable quality.
 
 = 2.2.0 =
 Recommended update: adds Media Library folder/tag dropdown filters, native lazy loading, missing alt-text tracking, major memory optimization for large libraries, and security hardening.

@@ -1,173 +1,107 @@
-=== MediaSpark – AI Image Optimization, WebP, AVIF & Alt Text ===
+=== MediaSpark – Media Library Folders, Tags & Alt Text ===
 Contributors: aacers
-Tags: media library, image optimization, webp, lazy load, media manager, image compression, alt text, image seo, ai alt text, bulk image
+Donate link: https://pluginjoy.com/plugins/mediaspark/
+Tags: media library, media folders, alt text, lazy load, media manager
 Requires at least: 6.0
 Tested up to: 6.9
-Stable tag: 2.1.2
+Stable tag: 2.2.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Filter-only WordPress image optimization. AVIF + WebP. AI alt-text in 30+ languages. Free, forever. Pro from €9.95/mo.
+Organize your WordPress media library with folders, tags, instant filters, bulk alt-text editing, and filter-only native lazy loading.
 
 == Description ==
 
-**MediaSpark** is image optimization for people who are tired of bloated optimizer plugins that hold half the features hostage behind email walls, fake "free" trials, and persistent banner ads inside wp-admin.
+**MediaSpark** keeps your WordPress Media Library fast, structured, and accessible — without email walls, admin banner ads, or bloated frontend scripts.
 
-No banner ads. No "register your email to continue" wall. No forced signup before you can compress a single image. Install, activate, done.
+Built on a clean, WordPress-native architecture using custom taxonomies and lightweight filters. Install, activate, and organize hundreds of media files in seconds.
 
-### Why MediaSpark exists
+### What's included in MediaSpark Free
 
-We mined hundreds of 1-star reviews of the popular "Smush"-style optimizers. The same complaints kept coming up:
+* **Hierarchical Media Folders** — create nested folders to group blog images, products, landing pages, and client assets.
+* **Flat Media Tags** — cross-tag files by campaign, topic, or theme.
+* **Media Library Dropdown Filters** — filter your Media Library list view directly by folder or tag.
+* **Auto Alt Text & Auto Tags on Upload** — automatically generate clean alt text and tags from filenames whenever new images are uploaded.
+* **Bulk Edit Actions** — select multiple media files and bulk-assign folders, bulk-assign tags, auto-set alt text from title, or set custom alt text in one step.
+* **Native Lazy Loading & Async Decoding** — optional filter-only `loading="lazy"` and `decoding="async"` attributes with zero frontend JavaScript.
+* **Media Analytics Dashboard** — see total images, attached vs unattached counts, images missing alt text, folders, and tags at a glance.
+* **Fast on large libraries** — lightweight queries designed to avoid memory spikes even on sites with thousands of images.
 
-* "Half the features now require a paid account I never asked for."
-* "After the latest update I have to give them my email just to use what I already had."
-* "Banner ads inside my own admin panel."
-* "Settings page got worse, not better."
+### MediaSpark Pro
 
-MediaSpark is the opposite of that. **Filter-only architecture** — every behavior is a WordPress filter you can hook, override, or disable. No telemetry. No phone-home. No upsell modals.
+[MediaSpark Pro](https://pluginjoy.com/plugins/mediaspark/) builds directly on MediaSpark with AI-powered optimization and automation:
 
-### What you get for free
+* **AI Vision Alt Text** — generates descriptive, SEO-friendly alt text from actual image content in 30+ languages.
+* **AI Automatic Image Tagging** — tags your library by scene, subject, and style.
+* **WebP & AVIF Bulk Compression** — convert and compress your media library for faster Core Web Vitals.
+* **Batch Watermarking** — apply text or logo watermarks across selected images.
+* **Shared PluginJoy AI credit pool** — credits work across [Clarity SEO](https://wordpress.org/plugins/clarity-seo/), [SiteFix](https://wordpress.org/plugins/a11y-enhancer/), [SafeSnap](https://wordpress.org/plugins/safesnap/), [Global Time Ghost](https://wordpress.org/plugins/global-time-ghost/), and [HealthSpark](https://wordpress.org/plugins/healthspark/).
+* **Priority support & 30-day money-back guarantee.**
 
-* **WebP + AVIF generation** with quality tuning
-* **AI alt-text** for every image you upload — SEO-friendly, multilingual (30+ languages)
-* **Bulk image compression** for your existing library
-* **Lazy loading** with native browser hints (no jQuery, no layout shift)
-* **Media folders + tags** to keep a large library navigable
-* **Bulk edit** alt text, folders, tags across hundreds of files at once
-* **Analytics dashboard** showing total / used / unused media
-* **WooCommerce-aware** — product galleries, variation images, shop pages
-
-### Pro version — Premium AI included
-
-[MediaSpark Pro](https://pluginjoy.com/product/mediaspark-pro/) adds AI tagging, image watermarking, advanced compression profiles, and CDN-ready URLs. Powered by Claude Sonnet 4.6 — no API keys to wire up.
-
-**Premium AI credits included** with every Pro plan (50 / 200 / 1000 per month). Credits are shared with [SiteFix Pro](https://wordpress.org/plugins/a11y-enhancer/) and [Clarity SEO Pro](https://wordpress.org/plugins/clarity-seo/) on the same PluginJoy account. Top-up packs available, credits never expire.
-
-* **Priority support** — 24-hour response on business days
-* **30-day money-back guarantee**
-* Pricing from **€9.95/mo** — see [pricing page](https://pluginjoy.com/product/mediaspark-pro/)
-
-### Sister plugins
-
-MediaSpark is one of five free PluginJoy plugins on WordPress.org, all sharing the same filter-only architecture and AI credit pool when you upgrade:
-
-* [Clarity SEO](https://wordpress.org/plugins/clarity-seo/) — AI-era SEO + answer engine optimization
-* [SiteFix](https://wordpress.org/plugins/a11y-enhancer/) — accessibility (WCAG 2.2 AA) with AI fixes
-* [SafeSnap](https://wordpress.org/plugins/safesnap/) — one-click backups
-* [Global Time Ghost](https://wordpress.org/plugins/global-time-ghost/) — multi-timezone scheduling
+[View MediaSpark Pro features and pricing →](https://pluginjoy.com/plugins/mediaspark/)
 
 == Installation ==
 
-1. Go to Plugins → Add New
-2. Search for "MediaSpark"
-3. Click "Install Now" and then "Activate"
-4. Go to Media → MediaSpark for the dashboard
-5. (Optional) Run **Bulk Optimize** on your existing library
-6. New uploads are auto-optimized and auto-alt-texted from this point on
+1. Go to **Plugins → Add New** and search for **MediaSpark**.
+2. Click **Install Now**, then **Activate**.
+3. Open **Media → MediaSpark** to inspect your library stats and enable automatic alt text, auto-tagging, or native lazy loading.
+4. Create folders under **Media → Media Folders** and filter or bulk-organize files in **Media → Library**.
 
 == Frequently Asked Questions ==
 
-= Is MediaSpark really free? =
+= Does MediaSpark move or rename my files on disk? =
 
-Yes. The free version on WordPress.org includes WebP + AVIF generation, bulk compression, lazy loading, AI alt-text, media folders, and bulk editing — forever, with no email wall, no banner ads, and no required signup. Pro is optional and adds AI tagging, watermarking, advanced compression profiles, and CDN-ready URLs.
+No. MediaSpark uses native WordPress taxonomies (`mediaspark_folder` and `mediaspark_tag`) so your file URLs, embeds, and SEO links never break.
 
-= How is this different from Smush, ShortPixel, EWWW, or Imagify? =
+= Does MediaSpark add JavaScript or CSS to my site's frontend? =
 
-Three differences. **(1) No email wall** — you don't have to register an account to use what's bundled in the free plugin. **(2) No banner ads** in your wp-admin. **(3) Filter-only architecture** — every behavior is a WordPress filter you can disable or override. We're also one of five sister plugins on a shared AI credit pool, so if you also use Clarity SEO Pro or SiteFix Pro, your credits compound across them.
-
-= Does MediaSpark support AVIF? =
-
-Yes — AVIF generation is included in the free version, alongside WebP. AVIF typically delivers 30–50% smaller files than WebP at equivalent visual quality, and is supported by Chrome, Edge, Firefox, Safari, and Opera. MediaSpark serves AVIF with a WebP fallback for older browsers automatically.
-
-= How do AI credits work? =
-
-Pro plans include monthly Premium AI credits (50 / 200 / 1000 depending on tier) that power AI alt-text generation, AI tagging, and AI scene detection. Credits are **shared across all PluginJoy Pro plugins on your account** — so the same credit pool powers MediaSpark, Clarity SEO, and SiteFix. Top-up packs are available and credits never expire. The free version of MediaSpark uses a lightweight on-device alt-text generator (no AI credits required).
-
-= How does bulk optimization work? =
-
-Open Media → MediaSpark → Bulk Optimize. Choose your quality preset (Lighthouse-friendly defaults included), pick a batch size, and start. Optimization runs in the background via WordPress's standard cron — you can close the page and come back later. Originals are kept by default (you can disable retention to reclaim disk space).
-
-= Will MediaSpark slow down my site? =
-
-The opposite. MediaSpark generates smaller image variants (WebP / AVIF) and adds native browser lazy loading, both of which improve Lighthouse / Core Web Vitals scores. There is no front-end JavaScript injected, no jQuery dependency, and no inline stylesheets — it's purely server-side rewriting via WordPress filters.
-
-= Does MediaSpark work with WooCommerce? =
-
-Yes. MediaSpark optimizes WooCommerce product images, variation images, and gallery thumbnails out of the box. Bulk optimize handles existing product catalogues; new uploads are auto-optimized.
+No. MediaSpark adds zero frontend JavaScript and zero frontend CSS. Native lazy loading works purely through WordPress's `wp_get_attachment_image_attributes` filter.
 
 = How do bulk actions work? =
 
-In your Media Library, select multiple files using checkboxes. Choose a MediaSpark action from the "Bulk Actions" dropdown:
+Open **Media → Library** (List View), check the items you want to update, and select a MediaSpark action from the **Bulk Actions** dropdown: Assign to Folder, Assign Tags, Set Alt Text from Title, or Set Custom Alt Text.
 
-* **MediaSpark: Bulk Optimize** — generate WebP / AVIF variants
-* **MediaSpark: Assign to Folder** — select or create a folder
-* **MediaSpark: Assign Tags** — select or create tags
-* **MediaSpark: Set Alt Text from Title** — instant, no confirmation
-* **MediaSpark: Set Custom Alt Text** — type custom alt text for the batch
+= What is the difference between Free and Pro? =
+
+MediaSpark Free includes unlimited hierarchical folders, flat tags, Media Library dropdown filters, bulk folder/tag/alt editing, auto alt text from filenames, native lazy loading, and the analytics dashboard. [MediaSpark Pro](https://pluginjoy.com/plugins/mediaspark/) adds AI Vision alt text, AI tagging, WebP/AVIF bulk compression, batch watermarking, and priority support.
 
 == Screenshots ==
 
-1. **Modern Dashboard** — beautiful interface with optimization analytics
-2. **Stats Cards** — total, used, unused media at a glance
-3. **Bulk Optimize** — WebP + AVIF generation in batches
-4. **Bulk Assign Folder** — easy interface to organize files
-5. **Bulk Assign Tags** — add tags to multiple files at once
-6. **Settings** — configure auto alt text and auto compression
+1. MediaSpark Dashboard with image counts, missing alt-text counter, and quick actions.
+2. Media Library list view with MediaSpark folder/tag filters and bulk actions.
+3. Settings tab for auto alt text, auto tags, and native lazy loading.
 
 == Changelog ==
+
+= 2.2.0 =
+* **New:** Media Library Folder & Tag dropdown filters in List View (`restrict_manage_posts`).
+* **New:** Filter-only native lazy loading (`loading="lazy" decoding="async"`) option in Settings.
+* **New:** Missing Alt Text counter on the MediaSpark Dashboard.
+* **New:** Clean extension hooks (`mediaspark_pro_tabs`, `mediaspark_pro_tab_content`, `mediaspark_after_dashboard`) for MediaSpark Pro.
+* **Security:** Moved `ABSPATH` guard above all `require_once` calls in `mediaspark.php`.
+* **Security:** Added `current_user_can( 'edit_post', $id )` per-attachment authorization checks to all bulk actions and bulk-assign POST submissions, plus `current_user_can( 'upload_files' )` on review dismissal AJAX.
+* **Security:** Scoped bulk-assign transients per user ID to prevent collisions between concurrent editors, and moved POST processing to `admin_init` with `wp_safe_redirect()`.
+* **Performance:** Replaced memory-heavy `posts_per_page => -1` queries in `get_stats()` with lightweight count queries to prevent out-of-memory errors on large libraries.
+* **Improved:** Automatically hides all Free upgrade links, tabs, and cards when MediaSpark Pro is active.
+* **Improved:** Updated `wp_count_terms()` calls for modern WordPress, escaped all outputs, removed post-editor review injection, added `uninstall.php`, and verified WordPress 6.9 / PHP 8.4 compatibility.
 
 = 2.1.2 =
 * Readme metadata cleanup — fix contributors order; optimized search tags.
 
 = 2.1.1 =
-* **New**: v3 review boost — direct 5-star review URL pre-fills rating, lower friction.
-* **New**: Subtle review prompt on the post-edit screen — most users live in Gutenberg, not on plugin admin pages.
-* **New**: \`mediaspark_user_won\` action hook — fires the review prompt immediately after a real success event.
-* **Improved**: Activation time backfill so older installs see the prompt instead of waiting another 7 days.
+* Added review helper module.
 
 = 2.1.0 =
-* New: Refreshed Pro upsell card with subscription model + AI features messaging.
-* New: "Get Pro" link added to plugins-page action row.
-* New: 5-star review reminder appears once after 7 days, fully dismissable, with "I already reviewed" option.
-* Updated: readme refreshed — image optimization positioning, AVIF + WebP messaging, FAQ on Smush comparison, sister-plugin links to Clarity SEO / SiteFix / SafeSnap / Global Time Ghost.
-* Tested up to WordPress 6.9.
+* Refreshed dashboard UI and Pro comparison card.
 
-= 2.0.1 - February 8, 2026 =
-* FIXED: Bulk assign folders now works! Complete implementation
-* FIXED: Bulk assign tags now works! Complete implementation
-* NEW: Beautiful bulk assign page with modern UI
-* NEW: Create new folders/tags directly from bulk assign page
-* IMPROVED: Settings page now shows all 4 bulk actions
-* IMPROVED: Success messages after bulk operations
-* IMPROVED: Better instructions in Settings tab
-* FIXED: Hidden bulk assign submenu (internal page only)
-* TESTED: All bulk actions verified working
+= 2.0.1 =
+* Added bulk assign folders and tags workflow.
 
-= 2.0.0 - February 8, 2026 =
-* NEW: Complete UI redesign with modern purple gradient interface
-* NEW: Beautiful dashboard with stats cards
-* NEW: Analytics showing total, used, unused media
-* NEW: Folder and tag count display
-* NEW: Quick search functionality
-* NEW: Modern Free vs Pro comparison table
-* NEW: Review reminder after 7 days of use
-* IMPROVED: Better settings page layout
-* IMPROVED: Clearer feature descriptions
-* IMPROVED: Code refactored with modern OOP structure
-* IMPROVED: Purple branding matching PluginJoy style
-* TESTED: Compatible with WordPress 6.8
-
-= 1.7.0 - December 12, 2025 =
-* Initial WordPress.org release
+= 2.0.0 =
+* Redesigned dashboard with stats cards and settings tabs.
 
 == Upgrade Notice ==
 
-= 2.1.0 =
-Readme refreshed with image optimization positioning, AVIF + WebP messaging, and a new FAQ. Safe upgrade — no breaking changes.
-
-= 2.0.1 =
-Important fix! Bulk assign folders and tags now work properly. Recommended update for all users!
-
-= 2.0.0 =
-Major UI upgrade! Beautiful new dashboard. Recommended for all users!
+= 2.2.0 =
+Recommended update: adds Media Library folder/tag dropdown filters, native lazy loading, missing alt-text tracking, major memory optimization for large libraries, and security hardening.

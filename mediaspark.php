@@ -1,826 +1,1191 @@
 <?php
-
-// v3 review boost (since 2.1.1)
-require_once plugin_dir_path( __FILE__ ) . 'includes/v3-review-boost.php';
 /**
- * Plugin Name: MediaSpark – Organize Your Media Library
- * Plugin URI: https://wordpress.org/plugins/mediaspark/
- * Description: Organize your WordPress media with folders, tags, and bulk editing. Auto alt text, analytics dashboard, and beautiful interface. Upgrade to Pro for watermarking, compression, and lazy loading.
-* Version:     2.1.2
- * Author: PluginJoy
- * Author URI: https://pluginjoy.com
- * License: GPL v2 or later
- * Text Domain: mediaspark
+ * Plugin Name:       MediaSpark – Organize & Optimize Your Media Library
+ * Plugin URI:        https://wordpress.org/plugins/mediaspark/
+ * Description:       Organize your WordPress media library with folders, tags, instant dropdown filters, bulk alt-text editing, native lazy loading, and a fast analytics dashboard.
+ * Version:           2.2.0
+ * Author:            PluginJoy
+ * Author URI:        https://pluginjoy.com
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       mediaspark
+ * Domain Path:       /languages
  * Requires at least: 6.0
- * Tested up to: 6.9
- * Requires PHP: 7.4
+ * Tested up to:      6.9
+ * Requires PHP:      7.4
+ *
+ * @package MediaSpark
  */
 
-if (!defined('ABSPATH')) exit;
-
-define('MEDIASPARK_VERSION', '2.1.0');
-define('MEDIASPARK_FILE', __FILE__);
-define('MEDIASPARK_DIR', plugin_dir_path(__FILE__));
-define('MEDIASPARK_URL', plugin_dir_url(__FILE__));
-define('MEDIASPARK_PRO_URL', 'https://pluginjoy.com/product/mediaspark-pro/');
-
-class MediaSpark {
-    private static $instance = null;
-    
-    public static function get() {
-        return self::$instance ?? (self::$instance = new self());
-    }
-    
-    private function __construct() {
-        add_action('init', [$this, 'register_taxonomies'], 5);
-        add_action('admin_menu', [$this, 'admin_menu']);
-        add_action('admin_head', [$this, 'hide_bulk_menu']);
-        add_action('admin_init', [$this, 'register_settings']);
-        add_action('admin_enqueue_scripts', [$this, 'admin_assets']);
-        add_action('admin_notices', [$this, 'admin_notices']);
-        add_action('add_attachment', [$this, 'auto_add_meta']);
-        
-        // AJAX
-        add_action('wp_ajax_mediaspark_dismiss_review', [$this, 'ajax_dismiss_review']);
-        add_filter('plugin_action_links_' . plugin_basename(MEDIASPARK_FILE), [$this, 'action_links']);
-        
-        // Bulk actions
-        add_filter('bulk_actions-upload', [$this, 'bulk_actions']);
-        add_filter('handle_bulk_actions-upload', [$this, 'handle_bulk_actions'], 10, 3);
-    }
-    
-
-    public function action_links($links) {
-        $extra = [
-            '<a href="' . esc_url(admin_url('upload.php?page=mediaspark')) . '">' . esc_html__('Dashboard', 'mediaspark') . '</a>',
-            '<a href="' . esc_url(MEDIASPARK_PRO_URL) . '" target="_blank" style="color:#9333ea;font-weight:600;">' . esc_html__('Get Pro', 'mediaspark') . '</a>',
-        ];
-        return array_merge($extra, $links);
-    }
-
-    public function register_taxonomies() {
-        // Media Folders (hierarchical)
-        register_taxonomy('mediaspark_folder', 'attachment', [
-            'hierarchical' => true,
-            'labels' => [
-                'name' => __('Media Folders', 'mediaspark'),
-                'singular_name' => __('Media Folder', 'mediaspark'),
-                'add_new_item' => __('Add New Folder', 'mediaspark'),
-                'menu_name' => __('Media Folders', 'mediaspark'),
-            ],
-            'show_ui' => true,
-            'show_in_rest' => true,
-            'show_admin_column' => true,
-            'public' => false,
-            'rewrite' => false,
-            'update_count_callback' => '_update_generic_term_count',
-        ]);
-        
-        // Media Tags (flat)
-        register_taxonomy('mediaspark_tag', 'attachment', [
-            'hierarchical' => false,
-            'labels' => [
-                'name' => __('Media Tags', 'mediaspark'),
-                'singular_name' => __('Media Tag', 'mediaspark'),
-                'add_new_item' => __('Add New Tag', 'mediaspark'),
-                'menu_name' => __('Media Tags', 'mediaspark'),
-            ],
-            'show_ui' => true,
-            'show_in_rest' => true,
-            'show_admin_column' => true,
-            'public' => false,
-            'rewrite' => false,
-            'update_count_callback' => '_update_generic_term_count',
-        ]);
-    }
-    
-    public function auto_add_meta($id) {
-        $options = get_option('mediaspark_options', []);
-        $title = get_the_title($id);
-        $words = explode(' ', str_replace(['-', '_', '.'], ' ', $title));
-        $first_two = array_slice($words, 0, 2);
-        
-        if (!empty($options['auto_alt'])) {
-            $alt_text = implode(' ', $first_two);
-            update_post_meta($id, '_wp_attachment_image_alt', sanitize_text_field($alt_text));
-        }
-        
-        if (!empty($options['auto_tags'])) {
-            wp_set_object_terms($id, $first_two, 'mediaspark_tag', true);
-        }
-    }
-    
-    public function admin_menu() {
-        add_media_page(
-            'MediaSpark',
-            'MediaSpark',
-            'upload_files',
-            'mediaspark',
-            [$this, 'dashboard_page']
-        );
-        
-        // Hidden bulk assign page
-        add_submenu_page(
-            'upload.php',
-            'Bulk Assign',
-            'Bulk Assign',
-            'upload_files',
-            'mediaspark-bulk',
-            [$this, 'bulk_assign_page']
-        );
-    }
-    
-    public function hide_bulk_menu() {
-        remove_submenu_page('upload.php', 'mediaspark-bulk');
-    }
-    
-    public function register_settings() {
-        register_setting('mediaspark_options', 'mediaspark_options', [$this, 'sanitize_options']);
-    }
-    
-    public function sanitize_options($input) {
-        return [
-            'auto_alt' => !empty($input['auto_alt']) ? 1 : 0,
-            'auto_tags' => !empty($input['auto_tags']) ? 1 : 0,
-        ];
-    }
-    
-    public function admin_assets($hook) {
-        if (in_array($hook, ['media_page_mediaspark', 'upload_page_mediaspark-bulk'])) {
-            wp_enqueue_style('mediaspark-admin', MEDIASPARK_URL . 'assets/css/admin.css', [], MEDIASPARK_VERSION);
-        }
-    }
-    
-    public function admin_notices() {
-        // Bulk done notice
-        if (!empty($_REQUEST['mediaspark_bulk_done'])) {
-            $count = intval($_REQUEST['mediaspark_bulk_done']);
-            echo '<div class="notice notice-success is-dismissible"><p>';
-            printf(__('%s items updated successfully!', 'mediaspark'), $count);
-            echo '</p></div>';
-        }
-        
-        // Review reminder
-        $this->maybe_show_review_notice();
-    }
-    
-    private function maybe_show_review_notice() {
-        if (get_option('mediaspark_reviewed')) return;
-
-        $install = (int) get_option('mediaspark_install_time', 0);
-        if (!$install) {
-            update_option('mediaspark_install_time', time(), false);
-            return;
-        }
-        if (floor((time() - $install) / DAY_IN_SECONDS) < 7) return;
-        
-        $screen = get_current_screen();
-        if (!$screen || $screen->id !== 'media_page_mediaspark') return;
-        
-        $installed = get_option('mediaspark_installed', time());
-        $days_installed = floor((time() - $installed) / DAY_IN_SECONDS);
-        
-        if ($days_installed < 7) return;
-        
-        // Count media organized
-        $folders_count = wp_count_terms('mediaspark_folder');
-        $tags_count = wp_count_terms('mediaspark_tag');
-        $organized_count = $folders_count + $tags_count;
-        
-        if ($days_installed >= 7 && $organized_count >= 3) {
-            ?>
-            <div class="notice notice-info mediaspark-review-notice" style="position:relative;padding:15px 40px 15px 15px;border-left:4px solid #9333ea">
-                <p style="margin:0 0 10px 0">
-                    <strong style="color:#9333ea">🎉 You've been organizing media for <?php echo $days_installed; ?> days!</strong>
-                </p>
-                <p style="margin:0 0 10px 0">
-                    You've created <?php echo $organized_count; ?> folders & tags! 
-                    Could you take 2 minutes to leave a review? It helps us improve MediaSpark!
-                </p>
-                <p style="margin:0">
-                    <a href="https://wordpress.org/support/plugin/mediaspark/reviews/#new-post" target="_blank" class="button button-primary" style="background:#9333ea;border-color:#9333ea;margin-right:10px">
-                        ⭐ Leave a Review
-                    </a>
-                    <a href="#" class="button mediaspark-dismiss-review">I already did</a>
-                    <a href="#" class="button mediaspark-dismiss-review">Maybe later</a>
-                </p>
-                <button type="button" class="notice-dismiss mediaspark-dismiss-review" style="text-decoration:none">
-                    <span class="screen-reader-text">Dismiss</span>
-                </button>
-            </div>
-            <script>
-            jQuery(document).ready(function($) {
-                $('.mediaspark-dismiss-review').on('click', function(e) {
-                    e.preventDefault();
-                    $.post(ajaxurl, {
-                        action: 'mediaspark_dismiss_review',
-                        nonce: '<?php echo wp_create_nonce('mediaspark_review'); ?>'
-                    });
-                    $('.mediaspark-review-notice').fadeOut();
-                });
-            });
-            </script>
-            <?php
-        }
-    }
-    
-    public function ajax_dismiss_review() {
-        check_ajax_referer('mediaspark_review', 'nonce');
-        update_option('mediaspark_reviewed', time());
-        wp_send_json_success();
-    }
-    
-    public function dashboard_page() {
-        $tab = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : 'dashboard';
-        
-        // Get stats
-        $stats = $this->get_stats();
-        $is_pro = defined('MEDIASPARK_PRO_VERSION');
-        ?>
-        <div class="wrap mediaspark-admin">
-            <!-- Header -->
-            <div class="mediaspark-header">
-                <div class="mediaspark-header-content">
-                    <div>
-                        <h1>📁 MediaSpark</h1>
-                        <p class="mediaspark-tagline">Organize Your Media Library</p>
-                    </div>
-                    <span class="mediaspark-version-badge"><?php echo $is_pro ? '⭐ PRO' : 'Free'; ?> v<?php echo MEDIASPARK_VERSION; ?></span>
-                </div>
-            </div>
-            
-            <!-- Tabs -->
-            <nav class="nav-tab-wrapper">
-                <a href="?page=mediaspark&tab=dashboard" class="nav-tab <?php echo $tab === 'dashboard' ? 'nav-tab-active' : ''; ?>">
-                    📊 Dashboard
-                </a>
-                <a href="?page=mediaspark&tab=settings" class="nav-tab <?php echo $tab === 'settings' ? 'nav-tab-active' : ''; ?>">
-                    ⚙️ Settings
-                </a>
-                <a href="?page=mediaspark&tab=comparison" class="nav-tab <?php echo $tab === 'comparison' ? 'nav-tab-active' : ''; ?>">
-                    ⭐ Free vs Pro
-                </a>
-            </nav>
-            
-            <div class="mediaspark-container">
-                <?php
-                if ($tab === 'dashboard') {
-                    $this->render_dashboard($stats);
-                } elseif ($tab === 'settings') {
-                    $this->render_settings();
-                } elseif ($tab === 'comparison') {
-                    $this->render_comparison();
-                }
-                ?>
-            </div>
-        </div>
-        <?php
-    }
-    
-    private function get_stats() {
-        $total_query = new WP_Query([
-            'post_type' => 'attachment',
-            'post_status' => 'inherit',
-            'posts_per_page' => -1,
-            'post_mime_type' => 'image',
-        ]);
-        
-        $used_query = new WP_Query([
-            'post_type' => 'attachment',
-            'post_status' => 'inherit',
-            'posts_per_page' => -1,
-            'post_mime_type' => 'image',
-            'post_parent__not_in' => [0],
-        ]);
-        
-        $total = $total_query->found_posts;
-        $used = $used_query->found_posts;
-        
-        return [
-            'total' => $total,
-            'used' => $used,
-            'unused' => $total - $used,
-            'folders' => wp_count_terms('mediaspark_folder'),
-            'tags' => wp_count_terms('mediaspark_tag'),
-        ];
-    }
-    
-    private function render_dashboard($stats) {
-        ?>
-        <!-- Stats Cards -->
-        <div class="mediaspark-stats">
-            <div class="mediaspark-stat">
-                <div class="mediaspark-stat-icon" style="background:linear-gradient(135deg,#DDD6FE,#C4B5FD)">🖼️</div>
-                <div>
-                    <div class="mediaspark-stat-label">Total Media</div>
-                    <div class="mediaspark-stat-value"><?php echo $stats['total']; ?></div>
-                </div>
-            </div>
-            
-            <div class="mediaspark-stat">
-                <div class="mediaspark-stat-icon" style="background:linear-gradient(135deg,#D1FAE5,#A7F3D0)">✅</div>
-                <div>
-                    <div class="mediaspark-stat-label">Used Media</div>
-                    <div class="mediaspark-stat-value"><?php echo $stats['used']; ?></div>
-                </div>
-            </div>
-            
-            <div class="mediaspark-stat">
-                <div class="mediaspark-stat-icon" style="background:linear-gradient(135deg,#FED7AA,#FDBA74)">📭</div>
-                <div>
-                    <div class="mediaspark-stat-label">Unused Media</div>
-                    <div class="mediaspark-stat-value"><?php echo $stats['unused']; ?></div>
-                </div>
-            </div>
-            
-            <div class="mediaspark-stat">
-                <div class="mediaspark-stat-icon" style="background:linear-gradient(135deg,#DBEAFE,#BFDBFE)">📁</div>
-                <div>
-                    <div class="mediaspark-stat-label">Folders</div>
-                    <div class="mediaspark-stat-value"><?php echo $stats['folders']; ?></div>
-                </div>
-            </div>
-            
-            <div class="mediaspark-stat">
-                <div class="mediaspark-stat-icon" style="background:linear-gradient(135deg,#FCE7F3,#FBCFE8)">🏷️</div>
-                <div>
-                    <div class="mediaspark-stat-label">Tags</div>
-                    <div class="mediaspark-stat-value"><?php echo $stats['tags']; ?></div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Quick Actions -->
-        <div class="mediaspark-card">
-            <h2>🚀 Quick Actions</h2>
-            <p>Organize your media library with these tools:</p>
-            
-            <div class="mediaspark-actions">
-                <a href="upload.php" class="mediaspark-btn mediaspark-btn-primary">
-                    📁 Go to Media Library
-                </a>
-                <a href="edit-tags.php?taxonomy=mediaspark_folder&post_type=attachment" class="mediaspark-btn mediaspark-btn-secondary">
-                    ➕ Manage Folders
-                </a>
-                <a href="edit-tags.php?taxonomy=mediaspark_tag&post_type=attachment" class="mediaspark-btn mediaspark-btn-secondary">
-                    🏷️ Manage Tags
-                </a>
-            </div>
-        </div>
-        
-        <!-- Quick Search -->
-        <div class="mediaspark-card">
-            <h2>🔍 Quick Search</h2>
-            <p>Find media files by name:</p>
-            
-            <div style="display:flex;gap:12px;margin-top:15px">
-                <input type="text" id="mediaspark-search" placeholder="Enter media title..." style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px">
-                <button onclick="mediasparkSearch()" class="mediaspark-btn mediaspark-btn-primary">
-                    Search
-                </button>
-            </div>
-            <p style="font-size:13px;color:#6B7280;margin:10px 0 0 0">
-                Results open in your Media Library in a new tab.
-            </p>
-        </div>
-        
-        <script>
-        function mediasparkSearch() {
-            const query = document.getElementById('mediaspark-search').value;
-            if (query) {
-                window.open('upload.php?s=' + encodeURIComponent(query), '_blank');
-            }
-        }
-        </script>
-        
-        <!-- Pro Features -->
-        <?php if (!defined('MEDIASPARK_PRO_VERSION')): ?>
-        <div class="mediaspark-pro-card">
-            <div class="mediaspark-pro-head">
-                <h2>⭐ Upgrade to MediaSpark Pro</h2>
-                <span class="mediaspark-pro-pill">Premium AI included</span>
-            </div>
-            <p class="mediaspark-pro-lead">
-                <strong>Stop drowning in unorganized media — let AI clean it up.</strong>
-                Pro adds AI Auto Alt Text, AI image tagging, watermarking, bulk compression, and lazy loading. Powered by Claude Sonnet 4.6 — no API keys needed.
-            </p>
-
-            <ul class="mediaspark-pro-features">
-                <li>🤖 <strong>AI Auto Alt Text</strong> — Claude generates SEO-friendly alt text for every image</li>
-                <li>🏷️ <strong>AI Image Tagging</strong> — auto-tag your library by content, color, scene</li>
-                <li>🖼️ <strong>Watermarking</strong> — text + image watermarks, batch-applied</li>
-                <li>🗜️ <strong>Bulk Image Compression</strong> — WebP / AVIF with quality tuning</li>
-                <li>⚡ <strong>Lazy Loading + CDN-ready URLs</strong> — faster page loads</li>
-                <li>📊 <strong>Advanced Analytics</strong> — usage tracking, performance insights</li>
-                <li>⚡ <strong>Premium AI credits</strong> — 50 / 200 / 1000 per month, shared with Clarity SEO Pro and SiteFix Pro</li>
-                <li>💬 <strong>Priority support</strong> — 24-hour response, business days</li>
-            </ul>
-
-            <p class="mediaspark-pro-pricing">
-                From $9.95/mo. 30-day money-back guarantee.
-            </p>
-
-            <a href="<?php echo esc_url(MEDIASPARK_PRO_URL); ?>" target="_blank" rel="noopener" class="mediaspark-btn-pro">
-                View Pro Features &amp; Pricing →
-            </a>
-        </div>
-        <?php endif; ?>
-        
-        <!-- Tips -->
-        <div class="mediaspark-card">
-            <h2>💡 Organization Tips</h2>
-            <ul>
-                <li>✅ <strong>Create folders</strong> for different content types (e.g., Blog Images, Products, Banners)</li>
-                <li>✅ <strong>Use tags</strong> for themes or topics (e.g., Nature, People, Tech)</li>
-                <li>✅ <strong>Enable auto alt text</strong> to improve SEO automatically</li>
-                <li>✅ <strong>Bulk edit</strong> media in your Media Library using MediaSpark actions</li>
-                <li>✅ <strong>Delete unused media</strong> to save server space</li>
-                <li>⭐ <strong>Love MediaSpark?</strong> <a href="https://wordpress.org/support/plugin/mediaspark/reviews/#new-post" target="_blank">Leave a review!</a></li>
-            </ul>
-        </div>
-        <?php
-    }
-    
-    private function render_settings() {
-        $options = get_option('mediaspark_options', []);
-        ?>
-        <div class="mediaspark-card">
-            <h2>⚙️ MediaSpark Settings</h2>
-            <p>Configure automatic features for uploaded media:</p>
-            
-            <form method="post" action="options.php">
-                <?php settings_fields('mediaspark_options'); ?>
-                
-                <table class="form-table">
-                    <tr>
-                        <th scope="row">Auto Add Alt Text</th>
-                        <td>
-                            <label>
-                                <input type="checkbox" name="mediaspark_options[auto_alt]" value="1" <?php checked(!empty($options['auto_alt'])); ?>>
-                                Automatically add alt text from filename on upload
-                            </label>
-                            <p class="description">
-                                Improves SEO by adding descriptive alt text to images.
-                            </p>
-                        </td>
-                    </tr>
-                    
-                    <tr>
-                        <th scope="row">Auto Add Tags</th>
-                        <td>
-                            <label>
-                                <input type="checkbox" name="mediaspark_options[auto_tags]" value="1" <?php checked(!empty($options['auto_tags'])); ?>>
-                                Automatically add tags from filename on upload
-                            </label>
-                            <p class="description">
-                                Creates tags from the first two words of the filename.
-                            </p>
-                        </td>
-                    </tr>
-                </table>
-                
-                <?php submit_button(); ?>
-            </form>
-        </div>
-        
-        <div class="mediaspark-card">
-            <h2>📋 How to Use MediaSpark</h2>
-            
-            <h3>1. Organize with Folders</h3>
-            <p>Go to Media → Media Folders to create hierarchical folders for your media files.</p>
-            
-            <h3>2. Tag Your Media</h3>
-            <p>Go to Media → Media Tags to create tags for easy filtering and searching.</p>
-            
-            <h3>3. Bulk Edit Media</h3>
-            <p>In your Media Library, select multiple files and use the "Bulk Actions" dropdown:</p>
-            <ul>
-                <li>• <strong>MediaSpark: Assign to Folder</strong> - Add files to a folder</li>
-                <li>• <strong>MediaSpark: Assign Tags</strong> - Add tags to files</li>
-                <li>• <strong>MediaSpark: Set Alt Text from Title</strong> - Auto-generate alt text</li>
-                <li>• <strong>MediaSpark: Set Custom Alt Text</strong> - Set custom alt text</li>
-            </ul>
-            
-            <h3>4. Enable Auto Features</h3>
-            <p>Enable the checkboxes above to automatically add alt text and tags to newly uploaded media.</p>
-        </div>
-        <?php
-    }
-    
-    private function render_comparison() {
-        ?>
-        <div class="mediaspark-card">
-            <h2>⭐ Free vs Pro Comparison</h2>
-            <p>See what's included in each version:</p>
-            
-            <table class="mediaspark-comparison-table">
-                <thead>
-                    <tr>
-                        <th>Feature</th>
-                        <th class="free">Free</th>
-                        <th class="pro">Pro</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Media Folders (hierarchical)</td>
-                        <td class="free">✅</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr>
-                        <td>Media Tags (flat)</td>
-                        <td class="free">✅</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr>
-                        <td>Auto Alt Text on Upload</td>
-                        <td class="free">✅</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr>
-                        <td>Auto Tags on Upload</td>
-                        <td class="free">✅</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr>
-                        <td>Bulk Assign Folders</td>
-                        <td class="free">✅</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr>
-                        <td>Bulk Assign Tags</td>
-                        <td class="free">✅</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr>
-                        <td>Bulk Set Alt Text</td>
-                        <td class="free">✅</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr>
-                        <td>Media Analytics Dashboard</td>
-                        <td class="free">✅ Basic</td>
-                        <td class="pro">✅ Advanced</td>
-                    </tr>
-                    <tr>
-                        <td>Quick Media Search</td>
-                        <td class="free">✅</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr class="pro-only">
-                        <td>Image Watermarking</td>
-                        <td class="free">❌</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr class="pro-only">
-                        <td>Bulk Image Compression</td>
-                        <td class="free">❌</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr class="pro-only">
-                        <td>Lazy Loading</td>
-                        <td class="free">❌</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr class="pro-only">
-                        <td>Image Editing (crop, resize, rotate)</td>
-                        <td class="free">❌</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr class="pro-only">
-                        <td>Auto-Optimize on Upload</td>
-                        <td class="free">❌</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr class="pro-only">
-                        <td>Usage Tracking & Insights</td>
-                        <td class="free">❌</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr class="pro-only">
-                        <td>Priority Email Support</td>
-                        <td class="free">❌</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                    <tr class="pro-only">
-                        <td>Lifetime Updates</td>
-                        <td class="free">❌</td>
-                        <td class="pro">✅</td>
-                    </tr>
-                </tbody>
-            </table>
-            
-            <div style="text-align:center;margin-top:30px">
-                <a href="https://pluginjoy.com/product/mediaspark-pro/" target="_blank" class="mediaspark-btn-pro" style="font-size:18px;padding:16px 32px">
-                    Upgrade to Pro - $49 (Lifetime) →
-                </a>
-                <p style="margin-top:15px;color:#6B7280">
-                    One-time payment • No recurring fees • Use forever
-                </p>
-            </div>
-        </div>
-        <?php
-    }
-    
-    public function bulk_actions($actions) {
-        $actions['mediaspark_assign_folder'] = __('MediaSpark: Assign to Folder', 'mediaspark');
-        $actions['mediaspark_assign_tags'] = __('MediaSpark: Assign Tags', 'mediaspark');
-        $actions['mediaspark_set_alt'] = __('MediaSpark: Set Alt Text from Title', 'mediaspark');
-        $actions['mediaspark_set_custom_alt'] = __('MediaSpark: Set Custom Alt Text', 'mediaspark');
-        return $actions;
-    }
-    
-    public function handle_bulk_actions($redirect, $doaction, $object_ids) {
-        $redirect = remove_query_arg(['mediaspark_bulk_done'], $redirect);
-        
-        if (strpos($doaction, 'mediaspark_') !== 0) {
-            return $redirect;
-        }
-        
-        // Set Alt Text from Title - instant action
-        if ($doaction === 'mediaspark_set_alt') {
-            foreach ($object_ids as $id) {
-                $title = get_the_title($id);
-                $words = explode(' ', str_replace(['-', '_', '.'], ' ', $title));
-                $alt = implode(' ', array_slice($words, 0, 2));
-                update_post_meta($id, '_wp_attachment_image_alt', sanitize_text_field($alt));
-            }
-            
-            return add_query_arg('mediaspark_bulk_done', count($object_ids), $redirect);
-        }
-        
-        // Other actions - redirect to bulk assign page
-        $type = str_replace('mediaspark_', '', $doaction);
-        if ($type === 'set_custom_alt') {
-            $type = 'alt';
-        } elseif ($type === 'assign_folder') {
-            $type = 'folder';
-        } elseif ($type === 'assign_tags') {
-            $type = 'tags';
-        }
-        
-        set_transient('mediaspark_bulk_data', ['type' => $type, 'ids' => $object_ids], 60);
-        return admin_url('upload.php?page=mediaspark-bulk');
-    }
-    
-    public function bulk_assign_page() {
-        // Handle form submission
-        if (isset($_POST['mediaspark_bulk_submit']) && wp_verify_nonce($_POST['mediaspark_nonce'], 'mediaspark_bulk_assign')) {
-            $ids = array_map('intval', explode(',', $_POST['ids']));
-            $type = sanitize_key($_POST['type']);
-            $success = false;
-            
-            if ($type === 'alt') {
-                $alt = sanitize_text_field($_POST['alt'] ?? '');
-                if (!empty($alt)) {
-                    foreach ($ids as $id) {
-                        update_post_meta($id, '_wp_attachment_image_alt', $alt);
-                    }
-                    $success = true;
-                }
-            } else {
-                $taxonomy = ($type === 'folder') ? 'mediaspark_folder' : 'mediaspark_tag';
-                $term_id = !empty($_POST['term']) ? intval($_POST['term']) : 0;
-                
-                // Check if creating new term
-                if (!empty($_POST['new_term'])) {
-                    $new_term_name = sanitize_text_field($_POST['new_term']);
-                    if (!empty($new_term_name)) {
-                        $new_term = wp_insert_term($new_term_name, $taxonomy);
-                        if (!is_wp_error($new_term)) {
-                            $term_id = $new_term['term_id'];
-                        } elseif ($new_term->get_error_code() === 'term_exists') {
-                            $term_id = $new_term->get_error_data('term_exists');
-                        }
-                    }
-                }
-                
-                if ($term_id) {
-                    foreach ($ids as $id) {
-                        wp_add_object_terms($id, $term_id, $taxonomy);
-                    }
-                    $success = true;
-                }
-            }
-            
-            if ($success) {
-                wp_redirect(add_query_arg('mediaspark_bulk_done', count($ids), admin_url('upload.php')));
-                exit;
-            } else {
-                echo '<div class="notice notice-error"><p>' . __('No changes applied. Please select a term or enter a new one.', 'mediaspark') . '</p></div>';
-            }
-        }
-        
-        // Get bulk data
-        $data = get_transient('mediaspark_bulk_data');
-        if ($data) {
-            $type = $data['type'];
-            $ids = $data['ids'];
-            delete_transient('mediaspark_bulk_data');
-        } else {
-            $type = '';
-            $ids = [];
-        }
-        
-        if (empty($type) || empty($ids)) {
-            echo '<div class="wrap"><h1>' . __('Bulk Assign', 'mediaspark') . '</h1>';
-            echo '<p>' . __('Please select media items from the library and choose a bulk action.', 'mediaspark') . '</p></div>';
-            return;
-        }
-        
-        $taxonomy = '';
-        $title = '';
-        if ($type === 'folder') {
-            $taxonomy = 'mediaspark_folder';
-            $title = __('Folder', 'mediaspark');
-        } elseif ($type === 'tags') {
-            $taxonomy = 'mediaspark_tag';
-            $title = __('Tags', 'mediaspark');
-        }
-        ?>
-        <div class="wrap mediaspark-admin">
-            <div class="mediaspark-header">
-                <div class="mediaspark-header-content">
-                    <div>
-                        <h1>📁 MediaSpark - Bulk <?php echo esc_html(ucfirst($type)); ?></h1>
-                        <p class="mediaspark-tagline">Assign <?php echo esc_html($title); ?> to <?php echo count($ids); ?> selected files</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="mediaspark-container">
-                <div class="mediaspark-card">
-                    <form method="post" style="max-width:600px">
-                        <?php if ($type === 'alt'): ?>
-                            <p>
-                                <label for="alt" style="font-weight:600;display:block;margin-bottom:8px">
-                                    <?php _e('Enter Alt Text:', 'mediaspark'); ?>
-                                </label>
-                                <input type="text" name="alt" id="alt" class="regular-text" required style="width:100%;padding:8px;font-size:14px" />
-                                <span class="description" style="display:block;margin-top:8px">
-                                    This alt text will be applied to all <?php echo count($ids); ?> selected files.
-                                </span>
-                            </p>
-                        <?php else: ?>
-                            <p>
-                                <label for="term" style="font-weight:600;display:block;margin-bottom:8px">
-                                    <?php printf(__('Select %s:', 'mediaspark'), esc_html($title)); ?>
-                                </label>
-                                <select name="term" id="term" class="regular-text" style="width:100%;padding:8px;font-size:14px">
-                                    <option value=""><?php _e('-- Select --', 'mediaspark'); ?></option>
-                                    <?php
-                                    $terms = get_terms(['taxonomy' => $taxonomy, 'hide_empty' => false]);
-                                    foreach ($terms as $term) {
-                                        echo '<option value="' . esc_attr($term->term_id) . '">' . esc_html($term->name) . '</option>';
-                                    }
-                                    ?>
-                                </select>
-                            </p>
-                            
-                            <p style="margin-top:20px">
-                                <label for="new_term" style="font-weight:600;display:block;margin-bottom:8px">
-                                    <?php printf(__('Or Create New %s:', 'mediaspark'), esc_html($title)); ?>
-                                </label>
-                                <input type="text" name="new_term" id="new_term" class="regular-text" style="width:100%;padding:8px;font-size:14px" />
-                                <span class="description" style="display:block;margin-top:8px">
-                                    Leave blank to use selected <?php echo esc_html(strtolower($title)); ?> above.
-                                </span>
-                            </p>
-                        <?php endif; ?>
-                        
-                        <input type="hidden" name="ids" value="<?php echo esc_attr(implode(',', $ids)); ?>" />
-                        <input type="hidden" name="type" value="<?php echo esc_attr($type); ?>" />
-                        <?php wp_nonce_field('mediaspark_bulk_assign', 'mediaspark_nonce'); ?>
-                        
-                        <p class="submit" style="margin-top:30px">
-                            <input type="submit" name="mediaspark_bulk_submit" class="button-primary button-large" value="<?php esc_attr_e('Apply to Selected Files', 'mediaspark'); ?>" style="background:#9333ea;border-color:#9333ea" />
-                            <a href="<?php echo admin_url('upload.php'); ?>" class="button button-large" style="margin-left:10px">Cancel</a>
-                        </p>
-                    </form>
-                </div>
-            </div>
-        </div>
-        <?php
-    }
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-// Activation
-register_activation_hook(__FILE__, 'mediaspark_activate');
+define( 'MEDIASPARK_VERSION', '2.2.0' );
+define( 'MEDIASPARK_FILE', __FILE__ );
+define( 'MEDIASPARK_DIR', plugin_dir_path( __FILE__ ) );
+define( 'MEDIASPARK_URL', plugin_dir_url( __FILE__ ) );
+define( 'MEDIASPARK_PRO_URL', 'https://pluginjoy.com/plugins/mediaspark/' );
+
+require_once MEDIASPARK_DIR . 'includes/v3-review-boost.php';
+
+/**
+ * Helper: Check if MediaSpark Pro is active.
+ *
+ * @return bool
+ */
+function mediaspark_is_pro_active() {
+	return defined( 'MEDIASPARK_PRO_VERSION' )
+		|| defined( 'MEDIASP_PRO_VERSION' )
+		|| defined( 'MEDIASP_PRO_ACTIVE' )
+		|| defined( 'MS_PRO_VERSION' )
+		|| defined( 'MSP_VERSION' );
+}
+
+/**
+ * Main MediaSpark class.
+ */
+final class MediaSpark {
+
+	/**
+	 * Singleton instance.
+	 *
+	 * @var MediaSpark|null
+	 */
+	private static $instance = null;
+
+	/**
+	 * Get singleton instance.
+	 *
+	 * @return MediaSpark
+	 */
+	public static function get() {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	/**
+	 * Constructor.
+	 */
+	private function __construct() {
+		add_action( 'init', array( $this, 'init_textdomain' ) );
+		add_action( 'init', array( $this, 'register_taxonomies' ), 5 );
+		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
+		add_action( 'admin_head', array( $this, 'hide_bulk_menu' ) );
+		add_action( 'admin_init', array( $this, 'register_settings' ) );
+		add_action( 'admin_init', array( $this, 'handle_bulk_assign_post' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'admin_assets' ) );
+		add_action( 'admin_notices', array( $this, 'admin_notices' ) );
+		add_action( 'add_attachment', array( $this, 'auto_add_meta' ) );
+
+		// Filter-only native lazy loading & async decoding.
+		add_filter( 'wp_get_attachment_image_attributes', array( $this, 'enhance_image_attributes' ), 10, 1 );
+
+		// Media Library dropdown filters (list view).
+		add_action( 'restrict_manage_posts', array( $this, 'render_library_filters' ) );
+
+		// AJAX.
+		add_action( 'wp_ajax_mediaspark_dismiss_review', array( $this, 'ajax_dismiss_review' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( MEDIASPARK_FILE ), array( $this, 'action_links' ) );
+
+		// Bulk actions.
+		add_filter( 'bulk_actions-upload', array( $this, 'bulk_actions' ) );
+		add_filter( 'handle_bulk_actions-upload', array( $this, 'handle_bulk_actions' ), 10, 3 );
+	}
+
+	/**
+	 * Load plugin translations.
+	 */
+	public function init_textdomain() {
+		load_plugin_textdomain( 'mediaspark', false, dirname( plugin_basename( MEDIASPARK_FILE ) ) . '/languages' );
+	}
+
+	/**
+	 * Plugin list action links.
+	 *
+	 * @param array $links Existing links.
+	 * @return array
+	 */
+	public function action_links( $links ) {
+		$extra = array(
+			'<a href="' . esc_url( admin_url( 'upload.php?page=mediaspark' ) ) . '">' . esc_html__( 'Dashboard', 'mediaspark' ) . '</a>',
+		);
+
+		if ( ! mediaspark_is_pro_active() ) {
+			$extra[] = '<a href="' . esc_url( MEDIASPARK_PRO_URL ) . '" target="_blank" rel="noopener noreferrer" style="color:#9333ea;font-weight:600;">' . esc_html__( 'Get Pro', 'mediaspark' ) . '</a>';
+		}
+
+		return array_merge( $extra, $links );
+	}
+
+	/**
+	 * Register hierarchical Media Folders and flat Media Tags taxonomies.
+	 */
+	public function register_taxonomies() {
+		register_taxonomy(
+			'mediaspark_folder',
+			'attachment',
+			array(
+				'hierarchical'          => true,
+				'labels'                => array(
+					'name'          => __( 'Media Folders', 'mediaspark' ),
+					'singular_name' => __( 'Media Folder', 'mediaspark' ),
+					'add_new_item'  => __( 'Add New Folder', 'mediaspark' ),
+					'menu_name'     => __( 'Media Folders', 'mediaspark' ),
+					'all_items'     => __( 'All Folders', 'mediaspark' ),
+				),
+				'show_ui'               => true,
+				'show_in_rest'          => true,
+				'show_admin_column'     => true,
+				'public'                => false,
+				'rewrite'               => false,
+				'query_var'             => true,
+				'update_count_callback' => '_update_generic_term_count',
+			)
+		);
+
+		register_taxonomy(
+			'mediaspark_tag',
+			'attachment',
+			array(
+				'hierarchical'          => false,
+				'labels'                => array(
+					'name'          => __( 'Media Tags', 'mediaspark' ),
+					'singular_name' => __( 'Media Tag', 'mediaspark' ),
+					'add_new_item'  => __( 'Add New Tag', 'mediaspark' ),
+					'menu_name'     => __( 'Media Tags', 'mediaspark' ),
+					'all_items'     => __( 'All Tags', 'mediaspark' ),
+				),
+				'show_ui'               => true,
+				'show_in_rest'          => true,
+				'show_admin_column'     => true,
+				'public'                => false,
+				'rewrite'               => false,
+				'query_var'             => true,
+				'update_count_callback' => '_update_generic_term_count',
+			)
+		);
+	}
+
+	/**
+	 * Render Media Folder and Media Tag filter dropdowns in Media Library list view.
+	 */
+	public function render_library_filters() {
+		$screen = get_current_screen();
+		if ( ! $screen || 'upload' !== $screen->id ) {
+			return;
+		}
+
+		$taxonomies = array(
+			'mediaspark_folder' => __( 'All Folders', 'mediaspark' ),
+			'mediaspark_tag'    => __( 'All Tags', 'mediaspark' ),
+		);
+
+		foreach ( $taxonomies as $tax => $all_label ) {
+			$terms = get_terms(
+				array(
+					'taxonomy'   => $tax,
+					'hide_empty' => false,
+				)
+			);
+			if ( is_wp_error( $terms ) || empty( $terms ) ) {
+				continue;
+			}
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only WP list-table filter param.
+			$selected = isset( $_GET[ $tax ] ) ? sanitize_text_field( wp_unslash( $_GET[ $tax ] ) ) : '';
+			wp_dropdown_categories(
+				array(
+					'show_option_all' => $all_label,
+					'taxonomy'        => $tax,
+					'name'            => $tax,
+					'orderby'         => 'name',
+					'selected'        => $selected,
+					'hierarchical'    => 'mediaspark_folder' === $tax,
+					'show_count'      => true,
+					'hide_empty'      => false,
+					'value_field'     => 'slug',
+				)
+			);
+		}
+	}
+
+	/**
+	 * Auto-populate alt text and/or tags from cleaned filename on upload.
+	 *
+	 * @param int $id Attachment ID.
+	 */
+	public function auto_add_meta( $id ) {
+		$options = get_option( 'mediaspark_options', array() );
+		if ( ! is_array( $options ) ) {
+			return;
+		}
+
+		$title = (string) get_the_title( $id );
+		$clean = trim( (string) preg_replace( '/\s+/', ' ', str_replace( array( '-', '_', '.' ), ' ', $title ) ) );
+		$words = array_values( array_filter( explode( ' ', $clean ) ) );
+
+		if ( empty( $words ) ) {
+			return;
+		}
+
+		if ( ! empty( $options['auto_alt'] ) && wp_attachment_is_image( $id ) ) {
+			$existing_alt = (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
+			if ( '' === trim( $existing_alt ) ) {
+				$alt_text = ucfirst( implode( ' ', array_slice( $words, 0, 8 ) ) );
+				update_post_meta( $id, '_wp_attachment_image_alt', sanitize_text_field( $alt_text ) );
+			}
+		}
+
+		if ( ! empty( $options['auto_tags'] ) ) {
+			$tag_words = array_slice( $words, 0, 2 );
+			if ( ! empty( $tag_words ) ) {
+				wp_set_object_terms( $id, $tag_words, 'mediaspark_tag', true );
+			}
+		}
+	}
+
+	/**
+	 * Filter-only native lazy loading and async decoding for images when enabled.
+	 *
+	 * @param array $attr Image HTML attributes.
+	 * @return array
+	 */
+	public function enhance_image_attributes( $attr ) {
+		if ( ! is_array( $attr ) || is_admin() ) {
+			return $attr;
+		}
+		$options = get_option( 'mediaspark_options', array() );
+		if ( ! empty( $options['auto_lazy_load'] ) ) {
+			if ( empty( $attr['loading'] ) ) {
+				$attr['loading'] = 'lazy';
+			}
+			if ( empty( $attr['decoding'] ) ) {
+				$attr['decoding'] = 'async';
+			}
+		}
+		return $attr;
+	}
+
+	/**
+	 * Register MediaSpark admin pages.
+	 */
+	public function admin_menu() {
+		add_media_page(
+			__( 'MediaSpark', 'mediaspark' ),
+			__( 'MediaSpark', 'mediaspark' ),
+			'upload_files',
+			'mediaspark',
+			array( $this, 'dashboard_page' )
+		);
+
+		add_submenu_page(
+			'upload.php',
+			__( 'Bulk Assign', 'mediaspark' ),
+			__( 'Bulk Assign', 'mediaspark' ),
+			'upload_files',
+			'mediaspark-bulk',
+			array( $this, 'bulk_assign_page' )
+		);
+	}
+
+	/**
+	 * Keep internal bulk-assign handler hidden from the Media submenu.
+	 */
+	public function hide_bulk_menu() {
+		remove_submenu_page( 'upload.php', 'mediaspark-bulk' );
+	}
+
+	/**
+	 * Register MediaSpark settings.
+	 */
+	public function register_settings() {
+		register_setting(
+			'mediaspark_options',
+			'mediaspark_options',
+			array(
+				'sanitize_callback' => array( $this, 'sanitize_options' ),
+			)
+		);
+	}
+
+	/**
+	 * Sanitize MediaSpark options.
+	 *
+	 * @param mixed $input Raw option input.
+	 * @return array
+	 */
+	public function sanitize_options( $input ) {
+		if ( ! is_array( $input ) ) {
+			$input = array();
+		}
+		return array(
+			'auto_alt'       => ! empty( $input['auto_alt'] ) ? 1 : 0,
+			'auto_tags'      => ! empty( $input['auto_tags'] ) ? 1 : 0,
+			'auto_lazy_load' => ! empty( $input['auto_lazy_load'] ) ? 1 : 0,
+		);
+	}
+
+	/**
+	 * Enqueue admin CSS exclusively on MediaSpark screens.
+	 *
+	 * @param string $hook Current admin hook.
+	 */
+	public function admin_assets( $hook ) {
+		if ( in_array( $hook, array( 'media_page_mediaspark', 'upload_page_mediaspark-bulk' ), true ) ) {
+			wp_enqueue_style( 'mediaspark-admin', MEDIASPARK_URL . 'assets/css/admin.css', array(), MEDIASPARK_VERSION );
+		}
+	}
+
+	/**
+	 * Admin notices (bulk completion feedback + subtle review notice on MediaSpark screen only).
+	 */
+	public function admin_notices() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only counter passed after nonce-verified redirect.
+		if ( isset( $_GET['mediaspark_bulk_done'] ) && current_user_can( 'upload_files' ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$count = absint( wp_unslash( $_GET['mediaspark_bulk_done'] ) );
+			if ( $count > 0 ) {
+				echo '<div class="notice notice-success is-dismissible"><p>';
+				printf(
+					/* translators: %d: number of updated media items */
+					esc_html__( '%d media item(s) updated successfully!', 'mediaspark' ),
+					absint( $count )
+				);
+				echo '</p></div>';
+			}
+		}
+
+		$this->maybe_show_review_notice();
+	}
+
+	/**
+	 * Subtle, permanently dismissible review prompt shown ONLY on MediaSpark's own screen.
+	 */
+	private function maybe_show_review_notice() {
+		if ( ! mediaspark_v3_should_show() ) {
+			return;
+		}
+
+		$screen = get_current_screen();
+		if ( ! $screen || 'media_page_mediaspark' !== $screen->id ) {
+			return;
+		}
+
+		$folders_count   = $this->safe_term_count( 'mediaspark_folder' );
+		$tags_count      = $this->safe_term_count( 'mediaspark_tag' );
+		$organized_count = $folders_count + $tags_count;
+		if ( $organized_count < 2 ) {
+			return;
+		}
+
+		$activation     = (int) get_option( 'mediaspark_activation_time', (int) get_option( 'mediaspark_installed', time() ) );
+		$days_installed = max( 7, (int) floor( ( time() - $activation ) / DAY_IN_SECONDS ) );
+		?>
+		<div class="notice notice-info mediaspark-review-notice" style="position:relative;padding:15px 40px 15px 15px;border-left:4px solid #9333ea;">
+			<p style="margin:0 0 8px 0;">
+				<strong style="color:#9333ea;">
+					<?php
+					printf(
+						/* translators: %d: number of days using MediaSpark */
+						esc_html__( "You've been organizing your media with MediaSpark for %d days!", 'mediaspark' ),
+						absint( $days_installed )
+					);
+					?>
+				</strong>
+			</p>
+			<p style="margin:0 0 10px 0;">
+				<?php
+				printf(
+					/* translators: %d: total folders and tags */
+					esc_html__( "You've created %d folders & tags. A quick review on WordPress.org helps other site owners discover MediaSpark!", 'mediaspark' ),
+					absint( $organized_count )
+				);
+				?>
+			</p>
+			<p style="margin:0;">
+				<a href="<?php echo esc_url( 'https://wordpress.org/support/plugin/mediaspark/reviews/?rate=5#new-post' ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary" style="background:#9333ea;border-color:#9333ea;margin-right:8px;">
+					<?php esc_html_e( 'Leave a Review', 'mediaspark' ); ?>
+				</a>
+				<button type="button" class="button mediaspark-dismiss-review"><?php esc_html_e( 'I already did', 'mediaspark' ); ?></button>
+				<button type="button" class="button mediaspark-dismiss-review"><?php esc_html_e( 'Dismiss', 'mediaspark' ); ?></button>
+			</p>
+		</div>
+		<script>
+		jQuery(document).ready(function($) {
+			$('.mediaspark-dismiss-review').on('click', function(e) {
+				e.preventDefault();
+				$.post(ajaxurl, {
+					action: 'mediaspark_dismiss_review',
+					nonce: '<?php echo esc_js( wp_create_nonce( 'mediaspark_review' ) ); ?>'
+				});
+				$('.mediaspark-review-notice').fadeOut();
+			});
+		});
+		</script>
+		<?php
+	}
+
+	/**
+	 * AJAX: Dismiss review notice (requires nonce + upload_files capability).
+	 */
+	public function ajax_dismiss_review() {
+		check_ajax_referer( 'mediaspark_review', 'nonce' );
+		if ( ! current_user_can( 'upload_files' ) ) {
+			wp_send_json_error( __( 'Unauthorized', 'mediaspark' ), 403 );
+		}
+		update_option( 'mediaspark_reviewed', time(), false );
+		update_option( 'mediaspark_review_dismissed', time(), false );
+		update_user_meta( get_current_user_id(), 'mediaspark_review_dismissed', 1 );
+		wp_send_json_success();
+	}
+
+	/**
+	 * Safe wrapper for wp_count_terms() using WP 5.6+ array syntax.
+	 *
+	 * @param string $taxonomy Taxonomy slug.
+	 * @return int
+	 */
+	private function safe_term_count( $taxonomy ) {
+		$count = wp_count_terms(
+			array(
+				'taxonomy'   => $taxonomy,
+				'hide_empty' => false,
+			)
+		);
+		return is_wp_error( $count ) ? 0 : (int) $count;
+	}
+
+	/**
+	 * Render main MediaSpark dashboard with tabs & Pro extension hooks.
+	 */
+	public function dashboard_page() {
+		if ( ! current_user_can( 'upload_files' ) ) {
+			wp_die( esc_html__( 'Unauthorized access.', 'mediaspark' ), 403 );
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only navigation tab.
+		$tab    = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'dashboard';
+		$stats  = $this->get_stats();
+		$is_pro = mediaspark_is_pro_active();
+
+		if ( $is_pro && 'comparison' === $tab ) {
+			$tab = 'dashboard';
+		}
+		?>
+		<div class="wrap mediaspark-admin">
+			<div class="mediaspark-header">
+				<div class="mediaspark-header-content">
+					<div>
+						<h1><?php esc_html_e( 'MediaSpark', 'mediaspark' ); ?></h1>
+						<p class="mediaspark-tagline"><?php esc_html_e( 'Organize & Optimize Your WordPress Media Library', 'mediaspark' ); ?></p>
+					</div>
+					<span class="mediaspark-version-badge">
+						<?php echo esc_html( $is_pro ? __( 'PRO', 'mediaspark' ) : __( 'Free', 'mediaspark' ) ); ?>
+						v<?php echo esc_html( MEDIASPARK_VERSION ); ?>
+					</span>
+				</div>
+			</div>
+
+			<nav class="nav-tab-wrapper">
+				<a href="<?php echo esc_url( admin_url( 'upload.php?page=mediaspark&tab=dashboard' ) ); ?>" class="nav-tab <?php echo 'dashboard' === $tab ? 'nav-tab-active' : ''; ?>">
+					<?php esc_html_e( 'Dashboard', 'mediaspark' ); ?>
+				</a>
+				<a href="<?php echo esc_url( admin_url( 'upload.php?page=mediaspark&tab=settings' ) ); ?>" class="nav-tab <?php echo 'settings' === $tab ? 'nav-tab-active' : ''; ?>">
+					<?php esc_html_e( 'Settings', 'mediaspark' ); ?>
+				</a>
+				<?php if ( ! $is_pro ) : ?>
+					<a href="<?php echo esc_url( admin_url( 'upload.php?page=mediaspark&tab=comparison' ) ); ?>" class="nav-tab <?php echo 'comparison' === $tab ? 'nav-tab-active' : ''; ?>">
+						<?php esc_html_e( 'Free vs Pro', 'mediaspark' ); ?>
+					</a>
+				<?php endif; ?>
+				<?php
+				/**
+				 * Extension hook allowing MediaSpark Pro to register extra navigation tabs.
+				 *
+				 * @since 2.2.0
+				 * @param string $tab Currently active tab slug.
+				 */
+				do_action( 'mediaspark_pro_tabs', $tab );
+				?>
+			</nav>
+
+			<div class="mediaspark-container">
+				<?php
+				if ( 'dashboard' === $tab ) {
+					$this->render_dashboard( $stats, $is_pro );
+				} elseif ( 'settings' === $tab ) {
+					$this->render_settings();
+				} elseif ( 'comparison' === $tab && ! $is_pro ) {
+					$this->render_comparison();
+				} else {
+					/**
+					 * Extension hook allowing MediaSpark Pro to render custom tab panels.
+					 *
+					 * @since 2.2.0
+					 * @param string $tab Currently active tab slug.
+					 */
+					do_action( 'mediaspark_pro_tab_content', $tab );
+				}
+				?>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Memory-safe media library statistics (avoids loading all post objects into RAM).
+	 *
+	 * @return array{total:int,used:int,unused:int,missing_alt:int,folders:int,tags:int}
+	 */
+	private function get_stats() {
+		global $wpdb;
+
+		$total_query = new WP_Query(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'post_mime_type' => 'image',
+				'no_found_rows'  => false,
+			)
+		);
+
+		$used_query = new WP_Query(
+			array(
+				'post_type'          => 'attachment',
+				'post_status'        => 'inherit',
+				'posts_per_page'     => 1,
+				'fields'             => 'ids',
+				'post_mime_type'     => 'image',
+				'post_parent__not_in' => array( 0 ),
+				'no_found_rows'      => false,
+			)
+		);
+
+		$total  = (int) $total_query->found_posts;
+		$used   = (int) $used_query->found_posts;
+		$unused = max( 0, $total - $used );
+
+		// Lightweight SQL count of images missing alt text.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$with_alt = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(DISTINCT p.ID)
+				FROM {$wpdb->posts} p
+				INNER JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id
+				WHERE p.post_type = %s
+				AND p.post_status = %s
+				AND p.post_mime_type LIKE %s
+				AND pm.meta_key = %s
+				AND pm.meta_value != ''",
+				'attachment',
+				'inherit',
+				'image/%',
+				'_wp_attachment_image_alt'
+			)
+		);
+
+		return array(
+			'total'       => $total,
+			'used'        => $used,
+			'unused'      => $unused,
+			'missing_alt' => max( 0, $total - $with_alt ),
+			'folders'     => $this->safe_term_count( 'mediaspark_folder' ),
+			'tags'        => $this->safe_term_count( 'mediaspark_tag' ),
+		);
+	}
+
+	/**
+	 * Render Dashboard tab.
+	 *
+	 * @param array $stats  Computed library statistics.
+	 * @param bool  $is_pro Whether MediaSpark Pro is active.
+	 */
+	private function render_dashboard( $stats, $is_pro ) {
+		?>
+		<div class="mediaspark-stats">
+			<div class="mediaspark-stat">
+				<div class="mediaspark-stat-icon" style="background:linear-gradient(135deg,#DDD6FE,#C4B5FD);" aria-hidden="true">&#128444;</div>
+				<div>
+					<div class="mediaspark-stat-label"><?php esc_html_e( 'Total Images', 'mediaspark' ); ?></div>
+					<div class="mediaspark-stat-value"><?php echo esc_html( number_format_i18n( $stats['total'] ) ); ?></div>
+				</div>
+			</div>
+
+			<div class="mediaspark-stat">
+				<div class="mediaspark-stat-icon" style="background:linear-gradient(135deg,#D1FAE5,#A7F3D0);" aria-hidden="true">&#9989;</div>
+				<div>
+					<div class="mediaspark-stat-label"><?php esc_html_e( 'Attached Media', 'mediaspark' ); ?></div>
+					<div class="mediaspark-stat-value"><?php echo esc_html( number_format_i18n( $stats['used'] ) ); ?></div>
+				</div>
+			</div>
+
+			<div class="mediaspark-stat">
+				<div class="mediaspark-stat-icon" style="background:linear-gradient(135deg,#FED7AA,#FDBA74);" aria-hidden="true">&#128237;</div>
+				<div>
+					<div class="mediaspark-stat-label"><?php esc_html_e( 'Unattached', 'mediaspark' ); ?></div>
+					<div class="mediaspark-stat-value"><?php echo esc_html( number_format_i18n( $stats['unused'] ) ); ?></div>
+				</div>
+			</div>
+
+			<div class="mediaspark-stat">
+				<div class="mediaspark-stat-icon" style="background:linear-gradient(135deg,#FEE2E2,#FECACA);" aria-hidden="true">&#9888;</div>
+				<div>
+					<div class="mediaspark-stat-label"><?php esc_html_e( 'Missing Alt Text', 'mediaspark' ); ?></div>
+					<div class="mediaspark-stat-value"><?php echo esc_html( number_format_i18n( $stats['missing_alt'] ) ); ?></div>
+				</div>
+			</div>
+
+			<div class="mediaspark-stat">
+				<div class="mediaspark-stat-icon" style="background:linear-gradient(135deg,#DBEAFE,#BFDBFE);" aria-hidden="true">&#128193;</div>
+				<div>
+					<div class="mediaspark-stat-label"><?php esc_html_e( 'Folders', 'mediaspark' ); ?></div>
+					<div class="mediaspark-stat-value"><?php echo esc_html( number_format_i18n( $stats['folders'] ) ); ?></div>
+				</div>
+			</div>
+
+			<div class="mediaspark-stat">
+				<div class="mediaspark-stat-icon" style="background:linear-gradient(135deg,#FCE7F3,#FBCFE8);" aria-hidden="true">&#127991;</div>
+				<div>
+					<div class="mediaspark-stat-label"><?php esc_html_e( 'Tags', 'mediaspark' ); ?></div>
+					<div class="mediaspark-stat-value"><?php echo esc_html( number_format_i18n( $stats['tags'] ) ); ?></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="mediaspark-card">
+			<h2><?php esc_html_e( 'Quick Actions', 'mediaspark' ); ?></h2>
+			<p><?php esc_html_e( 'Organize and filter your media library with these tools:', 'mediaspark' ); ?></p>
+
+			<div class="mediaspark-actions">
+				<a href="<?php echo esc_url( admin_url( 'upload.php?mode=list' ) ); ?>" class="mediaspark-btn mediaspark-btn-primary">
+					<?php esc_html_e( 'Open Media Library (List View)', 'mediaspark' ); ?>
+				</a>
+				<a href="<?php echo esc_url( admin_url( 'edit-tags.php?taxonomy=mediaspark_folder&post_type=attachment' ) ); ?>" class="mediaspark-btn mediaspark-btn-secondary">
+					<?php esc_html_e( 'Manage Folders', 'mediaspark' ); ?>
+				</a>
+				<a href="<?php echo esc_url( admin_url( 'edit-tags.php?taxonomy=mediaspark_tag&post_type=attachment' ) ); ?>" class="mediaspark-btn mediaspark-btn-secondary">
+					<?php esc_html_e( 'Manage Tags', 'mediaspark' ); ?>
+				</a>
+			</div>
+		</div>
+
+		<div class="mediaspark-card">
+			<h2><?php esc_html_e( 'Quick Search', 'mediaspark' ); ?></h2>
+			<p><?php esc_html_e( 'Find media files by title or keyword:', 'mediaspark' ); ?></p>
+
+			<form method="get" action="<?php echo esc_url( admin_url( 'upload.php' ) ); ?>" style="display:flex;gap:12px;margin-top:15px;">
+				<input type="hidden" name="mode" value="list">
+				<input type="search" name="s" placeholder="<?php esc_attr_e( 'Enter media title...', 'mediaspark' ); ?>" style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px;">
+				<button type="submit" class="mediaspark-btn mediaspark-btn-primary">
+					<?php esc_html_e( 'Search', 'mediaspark' ); ?>
+				</button>
+			</form>
+		</div>
+
+		<?php
+		/**
+		 * Extension hook rendered on the MediaSpark dashboard.
+		 *
+		 * @since 2.2.0
+		 * @param array $stats Current media stats.
+		 */
+		do_action( 'mediaspark_after_dashboard', $stats );
+		?>
+
+		<?php if ( ! $is_pro ) : ?>
+			<div class="mediaspark-pro-card">
+				<div class="mediaspark-pro-head">
+					<h2><?php esc_html_e( 'Upgrade to MediaSpark Pro', 'mediaspark' ); ?></h2>
+					<span class="mediaspark-pro-pill"><?php esc_html_e( 'Premium AI included', 'mediaspark' ); ?></span>
+				</div>
+				<p class="mediaspark-pro-lead">
+					<strong><?php esc_html_e( 'Take your media library from organized to effortless.', 'mediaspark' ); ?></strong>
+					<?php esc_html_e( 'MediaSpark Pro adds AI Vision Alt Text, AI Image Tagging, batch watermarking, WebP/AVIF compression, and shared PluginJoy AI credits — no API keys needed.', 'mediaspark' ); ?>
+				</p>
+
+				<ul class="mediaspark-pro-features">
+					<li><strong><?php esc_html_e( 'AI Vision Alt Text', 'mediaspark' ); ?></strong> — <?php esc_html_e( 'SEO-friendly alt text generated from image content', 'mediaspark' ); ?></li>
+					<li><strong><?php esc_html_e( 'AI Image Tagging', 'mediaspark' ); ?></strong> — <?php esc_html_e( 'auto-tag by scene, subject, and style', 'mediaspark' ); ?></li>
+					<li><strong><?php esc_html_e( 'Batch Watermarking', 'mediaspark' ); ?></strong> — <?php esc_html_e( 'text and logo watermarks applied in bulk', 'mediaspark' ); ?></li>
+					<li><strong><?php esc_html_e( 'WebP & AVIF Compression', 'mediaspark' ); ?></strong> — <?php esc_html_e( 'smaller files and faster Core Web Vitals', 'mediaspark' ); ?></li>
+					<li><strong><?php esc_html_e( 'Shared PluginJoy AI Credits & Priority Support', 'mediaspark' ); ?></strong></li>
+				</ul>
+
+				<p class="mediaspark-pro-pricing">
+					<?php esc_html_e( '30-day money-back guarantee. Credits shared across all PluginJoy Pro plugins.', 'mediaspark' ); ?>
+				</p>
+
+				<a href="<?php echo esc_url( MEDIASPARK_PRO_URL ); ?>" target="_blank" rel="noopener noreferrer" class="mediaspark-btn-pro">
+					<?php esc_html_e( 'View MediaSpark Pro Features & Pricing →', 'mediaspark' ); ?>
+				</a>
+			</div>
+		<?php endif; ?>
+
+		<div class="mediaspark-card">
+			<h2><?php esc_html_e( 'Organization Tips', 'mediaspark' ); ?></h2>
+			<ul>
+				<li><strong><?php esc_html_e( 'Create hierarchical folders', 'mediaspark' ); ?></strong> — <?php esc_html_e( 'group images by Blog, Products, Landing Pages, or Clients.', 'mediaspark' ); ?></li>
+				<li><strong><?php esc_html_e( 'Filter directly in Media Library', 'mediaspark' ); ?></strong> — <?php esc_html_e( 'use the Folder and Tag dropdowns in List View.', 'mediaspark' ); ?></li>
+				<li><strong><?php esc_html_e( 'Enable Auto Alt Text & Native Lazy Loading', 'mediaspark' ); ?></strong> — <?php esc_html_e( 'boost accessibility and page speed automatically.', 'mediaspark' ); ?></li>
+				<li><strong><?php esc_html_e( 'Bulk assign in seconds', 'mediaspark' ); ?></strong> — <?php esc_html_e( 'select multiple images in the Media Library and pick a MediaSpark bulk action.', 'mediaspark' ); ?></li>
+			</ul>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render Settings tab.
+	 */
+	private function render_settings() {
+		$options = get_option( 'mediaspark_options', array() );
+		if ( ! is_array( $options ) ) {
+			$options = array();
+		}
+		?>
+		<div class="mediaspark-card">
+			<h2><?php esc_html_e( 'MediaSpark Settings', 'mediaspark' ); ?></h2>
+			<p><?php esc_html_e( 'Configure automatic media organization and performance defaults:', 'mediaspark' ); ?></p>
+
+			<form method="post" action="options.php">
+				<?php settings_fields( 'mediaspark_options' ); ?>
+
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Auto Add Alt Text', 'mediaspark' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="mediaspark_options[auto_alt]" value="1" <?php checked( ! empty( $options['auto_alt'] ) ); ?>>
+								<?php esc_html_e( 'Automatically generate alt text from the filename on upload (if empty)', 'mediaspark' ); ?>
+							</label>
+							<p class="description">
+								<?php esc_html_e( 'Improves SEO and accessibility by ensuring newly uploaded images have descriptive alt text.', 'mediaspark' ); ?>
+							</p>
+						</td>
+					</tr>
+
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Auto Add Tags', 'mediaspark' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="mediaspark_options[auto_tags]" value="1" <?php checked( ! empty( $options['auto_tags'] ) ); ?>>
+								<?php esc_html_e( 'Automatically add tags from the filename on upload', 'mediaspark' ); ?>
+							</label>
+							<p class="description">
+								<?php esc_html_e( 'Creates MediaSpark tags from the first two words of the uploaded file title.', 'mediaspark' ); ?>
+							</p>
+						</td>
+					</tr>
+
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Native Lazy Loading', 'mediaspark' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="mediaspark_options[auto_lazy_load]" value="1" <?php checked( ! empty( $options['auto_lazy_load'] ) ); ?>>
+								<?php esc_html_e( 'Add native loading="lazy" and decoding="async" attributes to frontend images', 'mediaspark' ); ?>
+							</label>
+							<p class="description">
+								<?php esc_html_e( 'Filter-only enhancement with zero frontend JavaScript.', 'mediaspark' ); ?>
+							</p>
+						</td>
+					</tr>
+				</table>
+
+				<?php submit_button(); ?>
+			</form>
+		</div>
+
+		<div class="mediaspark-card">
+			<h2><?php esc_html_e( 'How to Use MediaSpark', 'mediaspark' ); ?></h2>
+			<ol style="line-height:1.7;">
+				<li><strong><?php esc_html_e( 'Organize with Folders:', 'mediaspark' ); ?></strong> <?php esc_html_e( 'Go to Media → Media Folders to build hierarchical folders.', 'mediaspark' ); ?></li>
+				<li><strong><?php esc_html_e( 'Tag Your Media:', 'mediaspark' ); ?></strong> <?php esc_html_e( 'Go to Media → Media Tags to label files by topic or campaign.', 'mediaspark' ); ?></li>
+				<li><strong><?php esc_html_e( 'Filter in Media Library:', 'mediaspark' ); ?></strong> <?php esc_html_e( 'Switch the Media Library to List View to filter by folder or tag.', 'mediaspark' ); ?></li>
+				<li><strong><?php esc_html_e( 'Bulk Edit Media:', 'mediaspark' ); ?></strong> <?php esc_html_e( 'Select multiple files and choose Assign to Folder, Assign Tags, Set Alt Text from Title, or Set Custom Alt Text.', 'mediaspark' ); ?></li>
+			</ol>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render Free vs Pro comparison tab (only shown when Pro is inactive).
+	 */
+	private function render_comparison() {
+		$rows = array(
+			array( __( 'Hierarchical Media Folders', 'mediaspark' ), true, true ),
+			array( __( 'Flat Media Tags', 'mediaspark' ), true, true ),
+			array( __( 'Media Library Folder & Tag Filters', 'mediaspark' ), true, true ),
+			array( __( 'Auto Alt Text & Auto Tags on Upload', 'mediaspark' ), true, true ),
+			array( __( 'Bulk Assign Folders, Tags & Alt Text', 'mediaspark' ), true, true ),
+			array( __( 'Native Lazy Loading & Async Decoding', 'mediaspark' ), true, true ),
+			array( __( 'Media Analytics & Missing-Alt Dashboard', 'mediaspark' ), true, true ),
+			array( __( 'AI Vision Alt Text (30+ languages)', 'mediaspark' ), false, true ),
+			array( __( 'AI Automatic Image Tagging', 'mediaspark' ), false, true ),
+			array( __( 'WebP & AVIF Bulk Compression', 'mediaspark' ), false, true ),
+			array( __( 'Batch Text & Logo Watermarking', 'mediaspark' ), false, true ),
+			array( __( 'Priority Support & Shared PluginJoy AI Credits', 'mediaspark' ), false, true ),
+		);
+		?>
+		<div class="mediaspark-card">
+			<h2><?php esc_html_e( 'Free vs Pro Comparison', 'mediaspark' ); ?></h2>
+			<p><?php esc_html_e( 'See what is included in MediaSpark Free and MediaSpark Pro:', 'mediaspark' ); ?></p>
+
+			<table class="mediaspark-comparison-table">
+				<thead>
+					<tr>
+						<th><?php esc_html_e( 'Feature', 'mediaspark' ); ?></th>
+						<th class="free"><?php esc_html_e( 'Free', 'mediaspark' ); ?></th>
+						<th class="pro"><?php esc_html_e( 'Pro', 'mediaspark' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $rows as $row ) : ?>
+						<tr class="<?php echo ! $row[1] ? 'pro-only' : ''; ?>">
+							<td><?php echo esc_html( $row[0] ); ?></td>
+							<td class="free"><?php echo $row[1] ? '&#9989;' : '&#8212;'; ?></td>
+							<td class="pro">&#9989;</td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+
+			<div style="text-align:center;margin-top:28px;">
+				<a href="<?php echo esc_url( MEDIASPARK_PRO_URL ); ?>" target="_blank" rel="noopener noreferrer" class="mediaspark-btn-pro" style="font-size:16px;padding:14px 30px;">
+					<?php esc_html_e( 'Explore MediaSpark Pro on PluginJoy →', 'mediaspark' ); ?>
+				</a>
+				<p style="margin-top:12px;color:#6B7280;">
+					<?php esc_html_e( '30-day money-back guarantee · Shared AI credits across PluginJoy Pro plugins', 'mediaspark' ); ?>
+				</p>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Register Media Library bulk actions.
+	 *
+	 * @param array $actions Existing actions.
+	 * @return array
+	 */
+	public function bulk_actions( $actions ) {
+		$actions['mediaspark_assign_folder']  = __( 'MediaSpark: Assign to Folder', 'mediaspark' );
+		$actions['mediaspark_assign_tags']    = __( 'MediaSpark: Assign Tags', 'mediaspark' );
+		$actions['mediaspark_set_alt']        = __( 'MediaSpark: Set Alt Text from Title', 'mediaspark' );
+		$actions['mediaspark_set_custom_alt'] = __( 'MediaSpark: Set Custom Alt Text', 'mediaspark' );
+		return $actions;
+	}
+
+	/**
+	 * Handle Media Library bulk actions (with per-item capability check & per-user transient).
+	 *
+	 * @param string $redirect   Redirect URL.
+	 * @param string $doaction   Selected bulk action.
+	 * @param array  $object_ids Selected attachment IDs.
+	 * @return string
+	 */
+	public function handle_bulk_actions( $redirect, $doaction, $object_ids ) {
+		$redirect = remove_query_arg( array( 'mediaspark_bulk_done' ), $redirect );
+
+		if ( 0 !== strpos( (string) $doaction, 'mediaspark_' ) ) {
+			return $redirect;
+		}
+
+		if ( ! current_user_can( 'upload_files' ) ) {
+			return $redirect;
+		}
+
+		// Filter to IDs this user is actually allowed to edit.
+		$allowed_ids = array();
+		foreach ( (array) $object_ids as $raw_id ) {
+			$id = absint( $raw_id );
+			if ( $id > 0 && current_user_can( 'edit_post', $id ) ) {
+				$allowed_ids[] = $id;
+			}
+		}
+
+		if ( empty( $allowed_ids ) ) {
+			return $redirect;
+		}
+
+		// Instant action: Set Alt Text from Title.
+		if ( 'mediaspark_set_alt' === $doaction ) {
+			$updated = 0;
+			foreach ( $allowed_ids as $id ) {
+				$title = (string) get_the_title( $id );
+				$clean = trim( (string) preg_replace( '/\s+/', ' ', str_replace( array( '-', '_', '.' ), ' ', $title ) ) );
+				$words = array_values( array_filter( explode( ' ', $clean ) ) );
+				if ( ! empty( $words ) ) {
+					$alt = ucfirst( implode( ' ', array_slice( $words, 0, 8 ) ) );
+					update_post_meta( $id, '_wp_attachment_image_alt', sanitize_text_field( $alt ) );
+					$updated++;
+				}
+			}
+
+			do_action( 'mediaspark_user_won' );
+			return add_query_arg( 'mediaspark_bulk_done', $updated, $redirect );
+		}
+
+		// Multi-step actions: redirect to internal bulk assign screen.
+		$map = array(
+			'mediaspark_set_custom_alt' => 'alt',
+			'mediaspark_assign_folder'  => 'folder',
+			'mediaspark_assign_tags'    => 'tags',
+		);
+
+		if ( ! isset( $map[ $doaction ] ) ) {
+			return $redirect;
+		}
+
+		$transient_key = 'mediaspark_bulk_data_' . get_current_user_id();
+		set_transient(
+			$transient_key,
+			array(
+				'type' => $map[ $doaction ],
+				'ids'  => $allowed_ids,
+			),
+			5 * MINUTE_IN_SECONDS
+		);
+
+		return admin_url( 'upload.php?page=mediaspark-bulk' );
+	}
+
+	/**
+	 * Process Bulk Assign form POST before headers are sent (admin_init).
+	 */
+	public function handle_bulk_assign_post() {
+		if ( ! isset( $_POST['mediaspark_bulk_submit'] ) ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'upload_files' ) ) {
+			wp_die( esc_html__( 'Unauthorized access.', 'mediaspark' ), 403 );
+		}
+
+		$nonce = isset( $_POST['mediaspark_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['mediaspark_nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'mediaspark_bulk_assign' ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'mediaspark' ), 403 );
+		}
+
+		$raw_ids = isset( $_POST['ids'] ) ? sanitize_text_field( wp_unslash( $_POST['ids'] ) ) : '';
+		$type    = isset( $_POST['type'] ) ? sanitize_key( wp_unslash( $_POST['type'] ) ) : '';
+
+		if ( ! in_array( $type, array( 'alt', 'folder', 'tags' ), true ) ) {
+			return;
+		}
+
+		$ids = array();
+		foreach ( explode( ',', $raw_ids ) as $raw_id ) {
+			$id = absint( $raw_id );
+			if ( $id > 0 && current_user_can( 'edit_post', $id ) ) {
+				$ids[] = $id;
+			}
+		}
+
+		if ( empty( $ids ) ) {
+			return;
+		}
+
+		$updated = 0;
+
+		if ( 'alt' === $type ) {
+			$alt = isset( $_POST['alt'] ) ? sanitize_text_field( wp_unslash( $_POST['alt'] ) ) : '';
+			if ( '' !== $alt ) {
+				foreach ( $ids as $id ) {
+					update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+					$updated++;
+				}
+			}
+		} else {
+			$taxonomy = ( 'folder' === $type ) ? 'mediaspark_folder' : 'mediaspark_tag';
+			$term_id  = isset( $_POST['term'] ) ? absint( wp_unslash( $_POST['term'] ) ) : 0;
+
+			if ( ! empty( $_POST['new_term'] ) ) {
+				$new_term_name = sanitize_text_field( wp_unslash( $_POST['new_term'] ) );
+				if ( '' !== $new_term_name ) {
+					$new_term = wp_insert_term( $new_term_name, $taxonomy );
+					if ( ! is_wp_error( $new_term ) && isset( $new_term['term_id'] ) ) {
+						$term_id = (int) $new_term['term_id'];
+					} elseif ( is_wp_error( $new_term ) && 'term_exists' === $new_term->get_error_code() ) {
+						$term_id = (int) $new_term->get_error_data( 'term_exists' );
+					}
+				}
+			}
+
+			if ( $term_id > 0 ) {
+				foreach ( $ids as $id ) {
+					wp_add_object_terms( $id, $term_id, $taxonomy );
+					$updated++;
+				}
+			}
+		}
+
+		if ( $updated > 0 ) {
+			delete_transient( 'mediaspark_bulk_data_' . get_current_user_id() );
+			do_action( 'mediaspark_user_won' );
+			wp_safe_redirect( add_query_arg( 'mediaspark_bulk_done', $updated, admin_url( 'upload.php?mode=list' ) ) );
+			exit;
+		}
+	}
+
+	/**
+	 * Render internal Bulk Assign page.
+	 */
+	public function bulk_assign_page() {
+		if ( ! current_user_can( 'upload_files' ) ) {
+			wp_die( esc_html__( 'Unauthorized access.', 'mediaspark' ), 403 );
+		}
+
+		$transient_key = 'mediaspark_bulk_data_' . get_current_user_id();
+		$data          = get_transient( $transient_key );
+		$type          = is_array( $data ) && isset( $data['type'] ) ? sanitize_key( $data['type'] ) : '';
+		$ids           = is_array( $data ) && isset( $data['ids'] ) ? array_map( 'absint', (array) $data['ids'] ) : array();
+		$ids           = array_values( array_filter( $ids ) );
+
+		if ( empty( $type ) || empty( $ids ) ) {
+			echo '<div class="wrap"><h1>' . esc_html__( 'Bulk Assign', 'mediaspark' ) . '</h1>';
+			echo '<p>' . esc_html__( 'Please select media items from the Media Library and choose a MediaSpark bulk action.', 'mediaspark' ) . '</p>';
+			echo '<p><a href="' . esc_url( admin_url( 'upload.php?mode=list' ) ) . '" class="button">' . esc_html__( 'Back to Media Library', 'mediaspark' ) . '</a></p></div>';
+			return;
+		}
+
+		$taxonomy = '';
+		$title    = __( 'Alt Text', 'mediaspark' );
+		if ( 'folder' === $type ) {
+			$taxonomy = 'mediaspark_folder';
+			$title    = __( 'Folder', 'mediaspark' );
+		} elseif ( 'tags' === $type ) {
+			$taxonomy = 'mediaspark_tag';
+			$title    = __( 'Tag', 'mediaspark' );
+		}
+		?>
+		<div class="wrap mediaspark-admin">
+			<div class="mediaspark-header">
+				<div class="mediaspark-header-content">
+					<div>
+						<h1>
+							<?php
+							printf(
+								/* translators: %s: action title */
+								esc_html__( 'MediaSpark – Bulk Assign %s', 'mediaspark' ),
+								esc_html( $title )
+							);
+							?>
+						</h1>
+						<p class="mediaspark-tagline">
+							<?php
+							printf(
+								/* translators: 1: item type label, 2: count of selected files */
+								esc_html__( 'Apply %1$s to %2$d selected media item(s)', 'mediaspark' ),
+								esc_html( $title ),
+								absint( count( $ids ) )
+							);
+							?>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="mediaspark-container">
+				<div class="mediaspark-card">
+					<form method="post" style="max-width:600px;">
+						<?php if ( 'alt' === $type ) : ?>
+							<p>
+								<label for="mediaspark-alt" style="font-weight:600;display:block;margin-bottom:8px;">
+									<?php esc_html_e( 'Enter Alt Text:', 'mediaspark' ); ?>
+								</label>
+								<input type="text" name="alt" id="mediaspark-alt" class="regular-text" required style="width:100%;padding:8px;font-size:14px;">
+								<span class="description" style="display:block;margin-top:8px;">
+									<?php
+									printf(
+										/* translators: %d: number of selected files */
+										esc_html__( 'This alt text will be applied to all %d selected file(s).', 'mediaspark' ),
+										absint( count( $ids ) )
+									);
+									?>
+								</span>
+							</p>
+						<?php else : ?>
+							<p>
+								<label for="mediaspark-term" style="font-weight:600;display:block;margin-bottom:8px;">
+									<?php
+									printf(
+										/* translators: %s: Folder or Tag */
+										esc_html__( 'Select %s:', 'mediaspark' ),
+										esc_html( $title )
+									);
+									?>
+								</label>
+								<select name="term" id="mediaspark-term" class="regular-text" style="width:100%;padding:8px;font-size:14px;">
+									<option value=""><?php esc_html_e( '-- Select --', 'mediaspark' ); ?></option>
+									<?php
+									$terms = get_terms(
+										array(
+											'taxonomy'   => $taxonomy,
+											'hide_empty' => false,
+										)
+									);
+									if ( ! is_wp_error( $terms ) ) {
+										foreach ( $terms as $term ) {
+											echo '<option value="' . esc_attr( (string) $term->term_id ) . '">' . esc_html( $term->name ) . '</option>';
+										}
+									}
+									?>
+								</select>
+							</p>
+
+							<p style="margin-top:20px;">
+								<label for="mediaspark-new-term" style="font-weight:600;display:block;margin-bottom:8px;">
+									<?php
+									printf(
+										/* translators: %s: Folder or Tag */
+										esc_html__( 'Or Create New %s:', 'mediaspark' ),
+										esc_html( $title )
+									);
+									?>
+								</label>
+								<input type="text" name="new_term" id="mediaspark-new-term" class="regular-text" style="width:100%;padding:8px;font-size:14px;">
+								<span class="description" style="display:block;margin-top:8px;">
+									<?php esc_html_e( 'Leave blank to use the selection above.', 'mediaspark' ); ?>
+								</span>
+							</p>
+						<?php endif; ?>
+
+						<input type="hidden" name="ids" value="<?php echo esc_attr( implode( ',', $ids ) ); ?>">
+						<input type="hidden" name="type" value="<?php echo esc_attr( $type ); ?>">
+						<?php wp_nonce_field( 'mediaspark_bulk_assign', 'mediaspark_nonce' ); ?>
+
+						<p class="submit" style="margin-top:28px;">
+							<input type="submit" name="mediaspark_bulk_submit" class="button-primary button-large" value="<?php esc_attr_e( 'Apply to Selected Files', 'mediaspark' ); ?>" style="background:#9333ea;border-color:#9333ea;">
+							<a href="<?php echo esc_url( admin_url( 'upload.php?mode=list' ) ); ?>" class="button button-large" style="margin-left:10px;"><?php esc_html_e( 'Cancel', 'mediaspark' ); ?></a>
+						</p>
+					</form>
+				</div>
+			</div>
+		</div>
+		<?php
+	}
+}
+
+/**
+ * Plugin activation hook.
+ */
 function mediaspark_activate() {
-    if (version_compare(PHP_VERSION, '7.4', '<')) {
-        deactivate_plugins(plugin_basename(__FILE__));
-        wp_die(__('MediaSpark requires PHP 7.4 or higher.', 'mediaspark'));
-    }
-    
-    if (version_compare(get_bloginfo('version'), '6.0', '<')) {
-        deactivate_plugins(plugin_basename(__FILE__));
-        wp_die(__('MediaSpark requires WordPress 6.0 or higher.', 'mediaspark'));
-    }
-    
-    if (!get_option('mediaspark_installed')) {
-        update_option('mediaspark_installed', time());
-    }
+	if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {
+		deactivate_plugins( plugin_basename( __FILE__ ) );
+		wp_die( esc_html__( 'MediaSpark requires PHP 7.4 or higher.', 'mediaspark' ) );
+	}
+	if ( version_compare( get_bloginfo( 'version' ), '6.0', '<' ) ) {
+		deactivate_plugins( plugin_basename( __FILE__ ) );
+		wp_die( esc_html__( 'MediaSpark requires WordPress 6.0 or higher.', 'mediaspark' ) );
+	}
+	if ( ! get_option( 'mediaspark_installed' ) ) {
+		update_option( 'mediaspark_installed', time(), false );
+	}
 }
+register_activation_hook( __FILE__, 'mediaspark_activate' );
 
-// Init
+// Boot plugin.
 MediaSpark::get();

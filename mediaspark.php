@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       MediaSpark – Organize & Optimize Your Media Library
+ * Plugin Name:       MediaSpark – Media Library Organizer, Folders, WebP & AVIF Converter
  * Plugin URI:        https://wordpress.org/plugins/mediaspark/
- * Description:       Organize your WordPress media library with folders, tags, instant dropdown filters, bulk alt-text editing, native lazy loading, and a fast analytics dashboard.
- * Version:           2.2.3
+ * Description:       Organize your media library with folders, tags, and bulk alt text. Local on-upload WebP and AVIF converter via GD/Imagick — no API keys or quotas.
+ * Version:           2.2.4
  * Author:            PluginJoy
  * Author URI:        https://pluginjoy.com
  * License:           GPL-2.0-or-later
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MEDIASPARK_VERSION', '2.2.3' );
+define( 'MEDIASPARK_VERSION', '2.2.4' );
 define( 'MEDIASPARK_FILE', __FILE__ );
 define( 'MEDIASPARK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MEDIASPARK_URL', plugin_dir_url( __FILE__ ) );
@@ -90,9 +90,11 @@ final class MediaSpark {
 		// Media Library dropdown filters (list view).
 		add_action( 'restrict_manage_posts', array( $this, 'render_library_filters' ) );
 
-		// AJAX.
+		// AJAX & plugin links.
 		add_action( 'wp_ajax_mediaspark_dismiss_review', array( $this, 'ajax_dismiss_review' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( MEDIASPARK_FILE ), array( $this, 'action_links' ) );
+		add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 2 );
+		add_filter( 'admin_footer_text', array( $this, 'admin_footer_text' ) );
 
 		// Bulk actions.
 		add_filter( 'bulk_actions-upload', array( $this, 'bulk_actions' ) );
@@ -122,6 +124,47 @@ final class MediaSpark {
 		}
 
 		return array_merge( $extra, $links );
+	}
+
+	/**
+	 * Plugin list row meta links (Support + Rate this plugin).
+	 *
+	 * @param array  $links Existing meta links.
+	 * @param string $file  Plugin file basename.
+	 * @return array
+	 */
+	public function plugin_row_meta( $links, $file ) {
+		if ( plugin_basename( MEDIASPARK_FILE ) !== $file ) {
+			return $links;
+		}
+
+		$links[] = '<a href="' . esc_url( 'https://wordpress.org/support/plugin/mediaspark/' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support', 'mediaspark' ) . '</a>';
+		$links[] = '<a href="' . esc_url( 'https://wordpress.org/support/plugin/mediaspark/reviews/#new-post' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Rate this plugin', 'mediaspark' ) . '</a>';
+
+		return $links;
+	}
+
+	/**
+	 * Subtle admin footer text strictly on MediaSpark's own screens.
+	 *
+	 * @param string $text Existing footer text.
+	 * @return string
+	 */
+	public function admin_footer_text( $text ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ! in_array( $screen->id, array( 'media_page_mediaspark', 'upload_page_mediaspark-bulk' ), true ) ) {
+			return $text;
+		}
+
+		$review_link  = '<a href="' . esc_url( 'https://wordpress.org/support/plugin/mediaspark/reviews/#new-post' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'WordPress.org', 'mediaspark' ) . '</a>';
+		$support_link = '<a href="' . esc_url( 'https://wordpress.org/support/plugin/mediaspark/' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support Forum', 'mediaspark' ) . '</a>';
+
+		return sprintf(
+			/* translators: 1: WordPress.org reviews link, 2: WordPress.org support forum link */
+			esc_html__( 'Enjoying MediaSpark? Leave an honest review on %1$s · Need help? Visit our %2$s.', 'mediaspark' ),
+			$review_link,
+			$support_link
+		);
 	}
 
 	/**
@@ -461,8 +504,11 @@ final class MediaSpark {
 				?>
 			</p>
 			<p style="margin:0;">
-				<a href="<?php echo esc_url( 'https://wordpress.org/support/plugin/mediaspark/reviews/?rate=5#new-post' ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary" style="background:#9333ea;border-color:#9333ea;margin-right:8px;">
+				<a href="<?php echo esc_url( 'https://wordpress.org/support/plugin/mediaspark/reviews/#new-post' ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary" style="background:#9333ea;border-color:#9333ea;margin-right:8px;">
 					<?php esc_html_e( 'Leave a Review', 'mediaspark' ); ?>
+				</a>
+				<a href="<?php echo esc_url( 'https://wordpress.org/support/plugin/mediaspark/' ); ?>" target="_blank" rel="noopener noreferrer" class="button" style="margin-right:8px;">
+					<?php esc_html_e( 'Support Forum', 'mediaspark' ); ?>
 				</a>
 				<button type="button" class="button mediaspark-dismiss-review"><?php esc_html_e( 'I already did', 'mediaspark' ); ?></button>
 				<button type="button" class="button mediaspark-dismiss-review"><?php esc_html_e( 'Dismiss', 'mediaspark' ); ?></button>
